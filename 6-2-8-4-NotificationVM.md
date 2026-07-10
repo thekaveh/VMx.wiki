@@ -32,6 +32,9 @@ render-time lifecycle:
 - external hub resolution updates `IsResolved`
 - dispose tears down timer and subscriptions
 
+Timer, subscription, command, and property-stream teardown happens at most
+once under the [[Disposal Contract|6-8-Disposal-Contract]].
+
 ## Cross-Language Surface
 
 | Concept          | C#               | Python            | TypeScript       | Swift            |
