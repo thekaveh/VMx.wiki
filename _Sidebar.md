@@ -31,6 +31,7 @@
   - [[6.6. Services, Messages & Dispatching|6-6-Services-Messages-Dispatching]]
   - [[6.7. Builders, Collections & Tree Utilities|6-7-Builders-Collections-Tree-Utilities]]
   - [[6.8. Disposal Contract|6-8-Disposal-Contract]]
+  - [[6.9. VM Collection Contract|6-9-VM-Collection-Contract]]
 - **7. Language Flavors**
   - [[7.1. Language Flavors|7-1-Language-Flavors]]
   - [[7.2. C\#|7-2-C]]

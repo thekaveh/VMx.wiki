@@ -101,3 +101,4 @@ flat-adapter example shape.
 - [[Specialized ViewModels & Coordinators|6-2-8-1-Specialized-ViewModels-Coordinators]]
 - [[Command Families|6-3-Command-Families]]
 - [[Builders, Collections & Tree Utilities|6-7-Builders-Collections-Tree-Utilities]]
+- [[VM Collection Contract|6-9-VM-Collection-Contract]]

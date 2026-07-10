@@ -29,6 +29,10 @@ Everything else follows from that contract: guarded selection helpers,
 foreground updates of `IsCurrent`, and optional builder hooks for initial
 selection and current-changed callbacks.
 
+Composite implements the selectable extension of the shared
+[[VM Collection Contract|6-9-VM-Collection-Contract]]. Its atomic move keeps
+the identical child, parent, lifecycle, subscriptions, and `Current` reference.
+
 ## Lifecycle And Messaging
 
 The composite owns both child lifecycle and selection messaging:
@@ -39,6 +43,8 @@ The composite owns both child lifecycle and selection messaging:
   children's `IsCurrent`
 - `AsyncSelection(true)` routes selection work through the foreground
   dispatcher
+- a non-batched move emits one move event with both indices; a batched move is
+  represented by the outer reset
 
 ## Cross-Language Surface
 
@@ -110,3 +116,4 @@ The composite owns both child lifecycle and selection messaging:
 - [[Hierarchical Family|6-2-6-Hierarchical-Family]]
 - [[Command Families|6-3-Command-Families]]
 - [[State & Reactive Helpers|6-5-State-Reactive-Helpers]]
+- [[VM Collection Contract|6-9-VM-Collection-Contract]]

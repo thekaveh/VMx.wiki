@@ -22,12 +22,14 @@ stacked panels, and other peer lists usually belong here.
 selection slot:
 
 - ordered children
-- add, insert, remove, clear, batch update
+- add, insert, remove, replace, clear, atomic move, batch update
 - collection-changed notifications
 - no `Current`
 - no `select_component` / `deselect_component`
 
 The group itself is still a component and may be selected by its own parent.
+It implements the base [[VM Collection Contract|6-9-VM-Collection-Contract]],
+not its selectable extension.
 
 ## Lifecycle And Messaging
 
@@ -73,3 +75,4 @@ Representative build shape:
 - [[Component Family|6-2-2-Component-Family]]
 - [[Capability Families|6-4-Capability-Families]]
 - [[Builders, Collections & Tree Utilities|6-7-Builders-Collections-Tree-Utilities]]
+- [[VM Collection Contract|6-9-VM-Collection-Contract]]

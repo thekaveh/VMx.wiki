@@ -18,6 +18,10 @@ Three groups live here:
 These pieces are deliberately separate from the core hierarchy so you can opt
 into them only where they help.
 
+The core `CompositeVM` / `GroupVM` child surface is a different concern. Both
+implement the [[VM Collection Contract|6-9-VM-Collection-Contract]], including
+atomic identity-preserving move; selection is a composite-only extension.
+
 ## Lifecycle And Messaging
 
 The main operational rules:
@@ -69,3 +73,4 @@ are the practical references for observable-list and paging composition.
 - [[Composite Family|6-2-5-Composite-Family]]
 - [[Hierarchical Family|6-2-6-Hierarchical-Family]]
 - [[State & Reactive Helpers|6-5-State-Reactive-Helpers]]
+- [[VM Collection Contract|6-9-VM-Collection-Contract]]
