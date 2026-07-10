@@ -1,2 +1,1 @@
-VMx documentation is source-controlled in the main repository and published to
-this wiki from `docs/wiki/`.
+VMx documentation generated from the repository documentation source.

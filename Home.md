@@ -1,24 +1,34 @@
-# VMx Wiki
+# 1. VMx
 
-VMx is a lifecycle-aware MVVM viewmodel framework with one language-neutral
-specification and five idiomatic source flavors: C#, Python, TypeScript, Swift,
-and Rust.
+VMx is a lifecycle-aware MVVM viewmodel framework: one language-neutral
+specification, five idiomatic source flavors, and a conformance catalog that
+keeps C#, Python, TypeScript, Swift, and Rust aligned.
+
+<div class="vmx-card-grid">
+  <div class="vmx-card">
+    <h3><a href="installation/">Install</a></h3>
+    <p>Check source-tree version status and package commands for each flavor.</p>
+  </div>
+  <div class="vmx-card">
+    <h3><a href="quickstart/">Quickstart</a></h3>
+    <p>Build the same component-plus-composite shape across the full-parity flavors.</p>
+  </div>
+  <div class="vmx-card">
+    <h3><a href="architecture/">Architecture Map</a></h3>
+    <p>Walk the system, class, and lifecycle diagrams, then browse the full gallery.</p>
+  </div>
+</div>
+
+## Why VMx
+
+- `spec/` is the source of truth for behavior, lifecycle, and conformance.
+- Every flavor keeps the same conceptual shape while following native naming conventions.
+- The conformance catalog keeps 281 library IDs aligned across all five
+  full-parity source flavors, plus 5 scenario IDs for flagship examples.
 
 ## Start Here
 
-- [[Installation|Getting-Started-Installation]]
-- [[Quickstart|Getting-Started-Quickstart]]
-- [[Core Concepts|Getting-Started-Core-Concepts]]
-- [[Architecture Map|Architecture-Architecture-Map]]
-
-## Browse The Wiki
-
-- [[Framework Primitives|Framework-Primitives-Framework-Primitives]] for VM
-  families, commands, capabilities, helpers, and services.
-- [[Language Flavors|Language-Flavors-Language-Flavors]] for package status,
-  naming, and host pointers.
-- [[Examples|Examples-Examples]] for the flagship Notes Workspace scenario and
-  smaller demos.
-- [[Specification & Conformance|Specification-and-Conformance-Specification-and-Conformance]]
-  for the spec, conformance catalog, fixtures, and repo discipline.
-- [[Project|Project-Project]] for contributing, layout, and release links.
+- Read [[Installation|2-Installation]] for source-tree status and package availability.
+- Use [[Quickstart|3-Quickstart]] for the smallest multi-language setup.
+- Read [[Core Concepts|4-Core-Concepts]] before choosing VM families or extension points.
+- Use [[Architecture Map|5-1-Architecture-Map]] when you want the system view first.

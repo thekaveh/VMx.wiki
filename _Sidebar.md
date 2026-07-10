@@ -1,75 +1,53 @@
-[[VMx Wiki|Home]]
-
-**Getting Started**
-
-- [[Installation|Getting-Started-Installation]]
-- [[Quickstart|Getting-Started-Quickstart]]
-- [[Core Concepts|Getting-Started-Core-Concepts]]
-- [[Integration Recipes|Getting-Started-Integration-Recipes]]
-
-**Architecture**
-
-- [[Architecture Map|Architecture-Architecture-Map]]
-- [[System Architecture|Architecture-System-Architecture]]
-- [[Class Architecture|Architecture-Class-Architecture]]
-- [[Lifecycle & Messaging|Architecture-Lifecycle-and-Messaging]]
-- [[Diagram Gallery|Architecture-Diagram-Gallery]]
-
-**Framework Primitives**
-
-- [[Framework Primitives|Framework-Primitives-Framework-Primitives]]
-  - [[ViewModel Families|Framework-Primitives-ViewModel-Families-ViewModel-Families]]
-    - [[Component Family|Framework-Primitives-ViewModel-Families-Component-Family]]
-    - [[Composite Family|Framework-Primitives-ViewModel-Families-Composite-Family]]
-    - [[Group Family|Framework-Primitives-ViewModel-Families-Group-Family]]
-    - [[Aggregate Family|Framework-Primitives-ViewModel-Families-Aggregate-Family]]
-    - [[Hierarchical Family|Framework-Primitives-ViewModel-Families-Hierarchical-Family]]
-    - [[Forwarding & Wrapper Family|Framework-Primitives-ViewModel-Families-Forwarding-and-Wrapper-Family]]
-    - [[Specialized ViewModels & Coordinators|Framework-Primitives-ViewModel-Families-Specialized-Specialized-ViewModels-and-Coordinators]]
-      - [[FormVM|Framework-Primitives-ViewModel-Families-Specialized-FormVM]]
-      - [[DiscriminatorVM|Framework-Primitives-ViewModel-Families-Specialized-DiscriminatorVM]]
-      - [[ConfirmationVM|Framework-Primitives-ViewModel-Families-Specialized-ConfirmationVM]]
-      - [[ModalVM|Framework-Primitives-ViewModel-Families-Specialized-ModalVM]]
-      - [[NotificationVM|Framework-Primitives-ViewModel-Families-Specialized-NotificationVM]]
-  - [[Command Families|Framework-Primitives-Command-Families]]
-  - [[Capability Families|Framework-Primitives-Capability-Families]]
-  - [[Services, Messages & Dispatching|Framework-Primitives-Services-Messages-and-Dispatching]]
-  - [[State & Reactive Helpers|Framework-Primitives-State-and-Reactive-Helpers]]
-  - [[Builders, Collections & Tree Utilities|Framework-Primitives-Builders-Collections-and-Tree-Utilities]]
-
-**Language Flavors**
-
-- [[Language Flavors|Language-Flavors-Language-Flavors]]
-- [[Cross-Language Naming|Language-Flavors-Cross-Language-Naming]]
-- [[C#|Language-Flavors-CSharp]]
-- [[Python|Language-Flavors-Python]]
-- [[TypeScript|Language-Flavors-TypeScript]]
-- [[Swift|Language-Flavors-Swift]]
-- [[Rust|Language-Flavors-Rust]]
-
-**Examples**
-
-- [[Examples|Examples-Examples]]
-- [[Example Diagram Gallery|Examples-Example-Diagram-Gallery]]
-- [[Notes Workspace|Examples-Notes-Workspace]]
-- [[Rust TUI Notes Showcase|Examples-Rust-TUI-Notes-Showcase]]
-- [[VM Layer Map|Examples-VM-Layer-Map]]
-- [[Smaller Examples|Examples-Smaller-Examples]]
-- [[Global Search & Token Paging|Examples-Global-Search-and-Token-Paging]]
-- [[Tag Autocomplete & SearchableState|Examples-Tag-Autocomplete-and-SearchableState]]
-- [[Editor Mode & DiscriminatorVM|Examples-Editor-Mode-and-DiscriminatorVM]]
-
-**Specification & Conformance**
-
-- [[Specification & Conformance|Specification-and-Conformance-Specification-and-Conformance]]
-- [[Spec Source Of Truth|Specification-and-Conformance-Spec-Source-Of-Truth]]
-- [[Conformance Workflow|Specification-and-Conformance-Conformance-Workflow]]
-- [[Shared Fixtures|Specification-and-Conformance-Shared-Fixtures]]
-- [[Compatibility Matrix|Specification-and-Conformance-Compatibility-Matrix]]
-
-**Project**
-
-- [[Project|Project-Project]]
-- [[Contributing & Releases|Project-Contributing-and-Releases]]
-- [[Repository Layout|Project-Repository-Layout]]
-- [[Release Shape|Project-Release-Shape]]
+- [[1. VMx|Home]]
+- [[2. Installation|2-Installation]]
+- [[3. Quickstart|3-Quickstart]]
+- [[4. Core Concepts|4-Core-Concepts]]
+- **5. Architecture Map**
+  - [[5.1. Architecture Map|5-1-Architecture-Map]]
+  - [[5.2. System Architecture|5-2-System-Architecture]]
+  - [[5.3. Class Architecture|5-3-Class-Architecture]]
+  - [[5.4. Lifecycle & Messaging|5-4-Lifecycle-Messaging]]
+  - [[5.5. Diagram Gallery|5-5-Diagram-Gallery]]
+- **6. Framework Primitives**
+  - [[6.1. Framework Primitives|6-1-Framework-Primitives]]
+  - **6.2. ViewModel Families**
+    - [[6.2.1. ViewModel Families|6-2-1-ViewModel-Families]]
+    - [[6.2.2. Component Family|6-2-2-Component-Family]]
+    - [[6.2.3. Aggregate Family|6-2-3-Aggregate-Family]]
+    - [[6.2.4. Group Family|6-2-4-Group-Family]]
+    - [[6.2.5. Composite Family|6-2-5-Composite-Family]]
+    - [[6.2.6. Hierarchical Family|6-2-6-Hierarchical-Family]]
+    - [[6.2.7. Forwarding & Wrapper Family|6-2-7-Forwarding-Wrapper-Family]]
+    - **6.2.8. Specialized ViewModels & Coordinators**
+      - [[6.2.8.1. Specialized ViewModels & Coordinators|6-2-8-1-Specialized-ViewModels-Coordinators]]
+      - [[6.2.8.2. FormVM|6-2-8-2-FormVM]]
+      - [[6.2.8.3. DiscriminatorVM|6-2-8-3-DiscriminatorVM]]
+      - [[6.2.8.4. NotificationVM|6-2-8-4-NotificationVM]]
+      - [[6.2.8.5. ConfirmationVM|6-2-8-5-ConfirmationVM]]
+      - [[6.2.8.6. ModalVM|6-2-8-6-ModalVM]]
+  - [[6.3. Command Families|6-3-Command-Families]]
+  - [[6.4. Capability Families|6-4-Capability-Families]]
+  - [[6.5. State & Reactive Helpers|6-5-State-Reactive-Helpers]]
+  - [[6.6. Services, Messages & Dispatching|6-6-Services-Messages-Dispatching]]
+  - [[6.7. Builders, Collections & Tree Utilities|6-7-Builders-Collections-Tree-Utilities]]
+- **7. Language Flavors**
+  - [[7.1. Language Flavors|7-1-Language-Flavors]]
+  - [[7.2. C\#|7-2-C]]
+  - [[7.3. Python|7-3-Python]]
+  - [[7.4. TypeScript|7-4-TypeScript]]
+  - [[7.5. Swift|7-5-Swift]]
+  - [[7.6. Rust|7-6-Rust]]
+  - [[7.7. Cross-Language Naming|7-7-Cross-Language-Naming]]
+- **8. Examples**
+  - [[8.1. Examples|8-1-Examples]]
+  - [[8.2. Example Diagram Gallery|8-2-Example-Diagram-Gallery]]
+  - [[8.3. Notes Workspace|8-3-Notes-Workspace]]
+  - [[8.4. VM Layer Map|8-4-VM-Layer-Map]]
+  - [[8.5. Rust TUI Notes Showcase|8-5-Rust-TUI-Notes-Showcase]]
+  - [[8.6. Global Search & Token Paging|8-6-Global-Search-Token-Paging]]
+  - [[8.7. Editor Mode & DiscriminatorVM|8-7-Editor-Mode-DiscriminatorVM]]
+  - [[8.8. Tag Autocomplete & SearchableState|8-8-Tag-Autocomplete-SearchableState]]
+  - [[8.9. Smaller Examples|8-9-Smaller-Examples]]
+- [[9. Integration Recipes|9-Integration-Recipes]]
+- [[10. Specification & Conformance|10-Specification-Conformance]]
+- [[11. Contributing & Releases|11-Contributing-Releases]]
