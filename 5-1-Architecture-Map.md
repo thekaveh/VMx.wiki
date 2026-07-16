@@ -12,7 +12,7 @@ flavors.
   <a href="assets/diagrams/system-architecture.png">PNG</a>
 </p>
 
-## Read This Section In Order
+## 5.1.1. Read This Section In Order
 
 1. [[System Architecture|5-2-System-Architecture]] for the runtime layers and boundaries.
 1. [[Class Architecture|5-3-Class-Architecture]] for the major families and relationships.
