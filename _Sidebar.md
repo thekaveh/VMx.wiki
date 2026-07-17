@@ -2,10 +2,11 @@
 - [[2. Installation|2-Installation]]
 - **3. Quickstart**
   - [[3.1. Quickstart|3-1-Quickstart]]
-  - [[3.2. Getting Started with VMx — C\#|3-2-Getting-Started-with-VMx-C]]
+  - [[3.2. Getting Started with VMx — C#|3-2-Getting-Started-with-VMx-C]]
   - [[3.3. Getting Started with VMx — Python|3-3-Getting-Started-with-VMx-Python]]
   - [[3.4. Getting Started with VMx — TypeScript|3-4-Getting-Started-with-VMx-TypeScript]]
   - [[3.5. Getting Started with VMx — Swift|3-5-Getting-Started-with-VMx-Swift]]
+  - [[3.6. Getting Started with VMx — Rust|3-6-Getting-Started-with-VMx-Rust]]
 - [[4. Core Concepts|4-Core-Concepts]]
 - **5. Architecture Map**
   - [[5.1. Architecture Map|5-1-Architecture-Map]]
@@ -39,7 +40,7 @@
   - [[6.9. VM Collection Contract|6-9-VM-Collection-Contract]]
 - **7. Language Flavors**
   - [[7.1. Language Flavors|7-1-Language-Flavors]]
-  - [[7.2. C\#|7-2-C]]
+  - [[7.2. C#|7-2-C]]
   - [[7.3. Python|7-3-Python]]
   - [[7.4. TypeScript|7-4-TypeScript]]
   - [[7.5. Swift|7-5-Swift]]
