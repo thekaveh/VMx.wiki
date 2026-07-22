@@ -71,3 +71,4 @@
   - [[9.12. SwiftUI Integration|9-12-SwiftUI-Integration]]
 - [[10. Specification & Conformance|10-Specification-Conformance]]
 - [[11. Contributing & Releases|11-Contributing-Releases]]
+- [[12. Rust Parity Status|12-Rust-Parity-Status]]
