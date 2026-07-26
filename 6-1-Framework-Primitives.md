@@ -45,9 +45,9 @@ invent surface APIs that belong on the concrete primitive pages.
 ## 6.1.4. Cross-Language Surface
 
 The normative concepts are shared across C#, Python, TypeScript, Swift, and
-Rust. C#, Python, TypeScript, and Swift currently align member-for-member; Rust
-is catalog-complete with remaining public-surface gaps tracked in the
-[[Rust parity ledger|12-Rust-Parity-Status]].
+Rust. The completed
+[[Rust parity ledger|12-Rust-Parity-Status]]
+records the focused 0.27.0 member and behavior convergence evidence.
 The surface idiom changes:
 
 | Concept            | C#                        | Python             | TypeScript                | Swift                     | Rust                    |
