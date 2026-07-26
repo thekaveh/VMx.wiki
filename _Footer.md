@@ -1,1 +1,1 @@
-VMx · Specification 3.22.0 · Apache-2.0 · thekaveh/VMx
+VMx · Specification 3.22.1 · Apache-2.0 · thekaveh/VMx

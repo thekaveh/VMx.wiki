@@ -23,7 +23,7 @@ dataclass and protocol-based code.
 hub:
 
 ```python
-notes = ServicedObservableCollectionNote
+notes = ServicedObservableCollection[Note](hub)
 notes.append(first)
 notes.append(second)
 removed = notes.remove_at(-1)      # negative list index is accepted

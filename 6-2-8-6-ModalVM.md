@@ -68,7 +68,7 @@ host dialog verb.
 === "Python"
 
     ```python
-    modal = ModalVMstr
+    modal = ModalVM[str]("cancel")
     modal.dismiss("save")
     result = await modal.wait_result()
     ```
