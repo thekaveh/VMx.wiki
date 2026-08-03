@@ -5,8 +5,10 @@ library. You will build a `ComponentVMOf<UserModel>`, a `RelayCommand` with a
 reactive trigger, and a `CompositeVM<TabVM>` with tab selection — all in a Node
 script or test.
 
-> For the normative contracts behind each type, see `spec/05-component-vm.md`,
-> `spec/04-commands.md`, and `spec/06-composite-vm.md`.
+> For the contracts behind each type, see the [component
+> family](6-2-2-Component-Family), [command
+> families](6-3-Command-Families), and [composite
+> family](6-2-5-Composite-Family).
 
 ______________________________________________________________________
 
@@ -116,8 +118,10 @@ console.log(userVM.modeledHint); // "Alice Smith"
 console.log(userVM.isConstructed); // true
 ```
 
-> See `spec/05-component-vm.md` for the full component contract and
-> `spec/03-messages.md` for the `PropertyChangedMessage` schema.
+> See the [[component family|6-2-2-Component-Family]]
+> for the full component contract and [Services, Messages &
+> Dispatching](6-6-Services-Messages-Dispatching) for the
+> `PropertyChangedMessage` schema.
 
 ______________________________________________________________________
 
@@ -161,7 +165,8 @@ console.log(saveCommand.canExecute()); // false again
 saveCommand.dispose();
 ```
 
-> See `spec/04-commands.md` for the full command contract.
+> See [[command families|6-3-Command-Families]] for the full command
+> contract.
 
 ______________________________________________________________________
 
@@ -229,7 +234,8 @@ console.log([...tabs].map((c) => c.name)); // ["home-tab", "settings-tab"]
 console.log(tab2.isCurrent);               // false
 ```
 
-> See `spec/06-composite-vm.md` for the full `CompositeVM` contract, including
+> See the [[composite family|6-2-5-Composite-Family]]
+> for the full `CompositeVM` contract, including
 > `CollectionChangedEvent` and `BatchUpdate` semantics.
 
 ______________________________________________________________________
@@ -267,7 +273,9 @@ tabs.dispose();
 hub.dispose();
 ```
 
-> See `spec/02-lifecycle.md` for the full transition table (LIFE-001..014).
+> See [[Lifecycle & Messaging|5-4-Lifecycle-Messaging]] for the
+> full lifecycle contract (`LIFE-001..015`),
+> including the transition table and admitted-hook/disposal coordination.
 
 ______________________________________________________________________
 
@@ -293,23 +301,23 @@ hub.messages.pipe(
 ).subscribe((msg) => updateLabel(msg));
 ```
 
-> See `spec/11-threading.md` for the THR-001..THR-004 conformance rules.
+> See [Services, Messages &
+> Dispatching](6-6-Services-Messages-Dispatching) for the
+> THR-001..THR-004 conformance rules.
 
 ______________________________________________________________________
 
 ## 3.4.8. Where to go next
 
-| Resource                      | Path                                     |
-| ----------------------------- | ---------------------------------------- |
-| Spec overview                 | `spec/00-overview.md`                    |
-| Lifecycle contract            | `spec/02-lifecycle.md`                   |
-| Message schema                | `spec/03-messages.md`                    |
-| Commands                      | `spec/04-commands.md`                    |
-| ComponentVM contract          | `spec/05-component-vm.md`                |
-| CompositeVM contract          | `spec/06-composite-vm.md`                |
-| Builder spec                  | `spec/10-builders.md`                    |
-| Threading rules               | `spec/11-threading.md`                   |
-| Tree utilities (`walk/find`)  | `spec/13-tree-utilities.md`              |
-| Architecture decision records | `spec/ADRs/`                             |
-| Hello-VMx example             | `examples/typescript/console/hello-vmx/` |
-| Conformance test suite        | `langs/typescript/tests/conformance/`    |
+| Resource             | Documentation page                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| Specification status | [[Specification & Conformance|10-Specification-Conformance]]                                 |
+| Lifecycle contract   | [[Lifecycle & Messaging|5-4-Lifecycle-Messaging]]                                |
+| Messages & threading | [[Services, Messages & Dispatching|6-6-Services-Messages-Dispatching]]             |
+| Commands             | [[Command Families|6-3-Command-Families]]                                          |
+| Component contract   | [[Component Family|6-2-2-Component-Family]]                       |
+| Composite contract   | [[Composite Family|6-2-5-Composite-Family]]                       |
+| Builders & tree      | [[Builders, Collections & Tree Utilities|6-7-Builders-Collections-Tree-Utilities]] |
+| Architecture         | [[Architecture Map|5-1-Architecture-Map]]                                                   |
+| TypeScript status    | [[TypeScript Flavor|7-4-TypeScript]]                                                  |
+| Examples             | [[Smaller Examples|8-9-Smaller-Examples]]                                            |
