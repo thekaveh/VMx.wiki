@@ -10,6 +10,9 @@ script or test.
 > families](6-3-Command-Families), and [composite
 > family](6-2-5-Composite-Family).
 
+> Moving an existing app from an older VMx line? Start with
+> [[Upgrading TypeScript and React Consumers|3-7-Upgrading-TypeScript-and-React-Consumers]].
+
 ______________________________________________________________________
 
 ## 3.4.1. Install

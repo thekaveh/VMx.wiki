@@ -7,6 +7,7 @@
   - [[3.4. Getting Started with VMx — TypeScript|3-4-Getting-Started-with-VMx-TypeScript]]
   - [[3.5. Getting Started with VMx — Swift|3-5-Getting-Started-with-VMx-Swift]]
   - [[3.6. Getting Started with VMx — Rust|3-6-Getting-Started-with-VMx-Rust]]
+  - [[3.7. Upgrading TypeScript and React Consumers|3-7-Upgrading-TypeScript-and-React-Consumers]]
 - [[4. Core Concepts|4-Core-Concepts]]
 - **5. Architecture Map**
   - [[5.1. Architecture Map|5-1-Architecture-Map]]
