@@ -56,53 +56,65 @@ render VMs:
 Those VMs subscribe to `Pending`, build a bounded visible list, and let each
 `NotificationVM` manage its own fade and dismissal timing.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    var vm = new NotificationVM(n, _notificationHub, _scheduler, _lifespan);
-    _map[n] = vm;
-    _visible.Add(vm);
-    ```
+```csharp
+var vm = new NotificationVM(n, _notificationHub, _scheduler, _lifespan);
+_map[n] = vm;
+_visible.Add(vm);
+```
 
-=== "Python"
+</details>
 
-    ```python
-    vm = NotificationVM(
-        notification=n,
-        hub=self._notification_hub,
-        scheduler=self._scheduler,
-        lifespan=self._lifespan,
-    )
-    self._map[n] = vm
-    self._visible.append(vm)
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+vm = NotificationVM(
+    notification=n,
+    hub=self._notification_hub,
+    scheduler=self._scheduler,
+    lifespan=self._lifespan,
+)
+self._map[n] = vm
+self._visible.append(vm)
+```
 
-    ```ts
-    const vm = new NotificationVM(
-      n,
-      this.#notificationHub,
-      this.#scheduler,
-      this.#lifespanMs,
-    );
-    this.#map.set(n, vm);
-    this.#visible.push(vm);
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    let lifespan = _lifespan ?? 60.0
-    let vm = NotificationVM(
-        notification: n,
-        hub: _notificationHub,
-        scheduler: _scheduler,
-        lifespan: lifespan
-    )
-    _map[key] = vm
-    _visible.append(vm)
-    ```
+```ts
+const vm = new NotificationVM(
+  n,
+  this.#notificationHub,
+  this.#scheduler,
+  this.#lifespanMs,
+);
+this.#map.set(n, vm);
+this.#visible.push(vm);
+```
+
+</details>
+
+<details>
+<summary>Swift</summary>
+
+```swift
+let lifespan = _lifespan ?? 60.0
+let vm = NotificationVM(
+    notification: n,
+    hub: _notificationHub,
+    scheduler: _scheduler,
+    lifespan: lifespan
+)
+_map[key] = vm
+_visible.append(vm)
+```
+
+</details>
 
 ## 6.2.8.4.6. Common Pitfalls
 

@@ -143,55 +143,70 @@ form is disposed and is deprecated (ADR-0139).
 
 Builder examples use the idiomatic name but the same captured-model contract:
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    var form = FormVM<OrderDraft>.Builder()
-        .Initial(initial)
-        .Persister(SaveAsync)
-        .ResetOnApproved(saved => OrderDraft.Empty(saved.CustomerId))
-        .Build();
-    ```
+```csharp
+var form = FormVM<OrderDraft>.Builder()
+    .Initial(initial)
+    .Persister(SaveAsync)
+    .ResetOnApproved(saved => OrderDraft.Empty(saved.CustomerId))
+    .Build();
+```
 
-=== "Python"
+</details>
 
-    ```python
-    form = (FormVM.builder()
-        .initial(initial)
-        .persister(save)
-        .reset_on_approved(lambda saved: OrderDraft.empty(saved.customer_id))
-        .build())
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+form = (FormVM.builder()
+    .initial(initial)
+    .persister(save)
+    .reset_on_approved(lambda saved: OrderDraft.empty(saved.customer_id))
+    .build())
+```
 
-    ```typescript
-    const form = FormVM.builder<OrderDraft>()
-      .initial(initial)
-      .persister(save)
-      .resetOnApproved((saved) => OrderDraft.empty(saved.customerId))
-      .build();
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    let form = try FormVM<OrderDraft>.builder()
-        .initial(initial)
-        .persister(save)
-        .resetOnApproved { saved in .empty(customerID: saved.customerID) }
-        .build()
-    ```
+```typescript
+const form = FormVM.builder<OrderDraft>()
+  .initial(initial)
+  .persister(save)
+  .resetOnApproved((saved) => OrderDraft.empty(saved.customerId))
+  .build();
+```
 
-=== "Rust"
+</details>
 
-    ```rust
-    let form = FormVm::builder()
-        .initial(initial)
-        .persister(save)
-        .reset_on_approved(|saved| Ok(OrderDraft::empty(saved.customer_id)))
-        .build()?;
-    ```
+<details>
+<summary>Swift</summary>
+
+```swift
+let form = try FormVM<OrderDraft>.builder()
+    .initial(initial)
+    .persister(save)
+    .resetOnApproved { saved in .empty(customerID: saved.customerID) }
+    .build()
+```
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+```rust
+let form = FormVm::builder()
+    .initial(initial)
+    .persister(save)
+    .reset_on_approved(|saved| Ok(OrderDraft::empty(saved.customer_id)))
+    .build()?;
+```
+
+</details>
 
 ## 6.2.8.2.5. Example
 
@@ -205,66 +220,78 @@ The Notes Workspace editor is the best concrete reference:
 All four compose a strict inner `FormVM` rather than subclassing it, then layer
 editor-specific commands and notifications around that core workflow.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    _form = new FormVM<NoteModel>(
-        initial: note,
-        persister: PersistAsync,
-        hub: Hub,
-        strict: true,
-        validators: new Dictionary<string, Func<NoteModel, string?>>
-        {
-            [nameof(Title)] = note => string.IsNullOrWhiteSpace(note.Title) ? TitleRequired : null
-        });
-    ```
-
-=== "Python"
-
-    ```python
-    form = FormVM(
-        initial=note,
-        persister=self._persist,
-        hub=self._hub,
-        strict=True,
-        validators={"title": lambda m: _TITLE_REQUIRED if not m.title.strip() else None},
-    )
-    ```
-
-=== "TypeScript"
-
-    ```ts
-    this.#form = new FormVM<NoteModel>({
-      initial: note,
-      persister: (m) => this.#persistAsync(m),
-      hub: this._hub,
-      strict: true,
-      validators: {
-        title: (m) => m.title.trim().length === 0 ? TITLE_REQUIRED : null,
-      },
+```csharp
+_form = new FormVM<NoteModel>(
+    initial: note,
+    persister: PersistAsync,
+    hub: Hub,
+    strict: true,
+    validators: new Dictionary<string, Func<NoteModel, string?>>
+    {
+        [nameof(Title)] = note => string.IsNullOrWhiteSpace(note.Title) ? TitleRequired : null
     });
-    ```
+```
 
-=== "Swift"
+</details>
 
-    ```swift
-    let form = FormVM<NoteModel>(
-        initial: note,
-        persister: { [weak self] n in
-            guard let self else { return }
-            try await self._repo.saveNote(n)
-        },
-        hub: hub,
-        strict: true,
-        validators: [
-            "title": { model in
-                model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                    ? Self.titleRequired
-                    : nil
-            }
-        ]
-    )
-    ```
+<details>
+<summary>Python</summary>
+
+```python
+form = FormVM(
+    initial=note,
+    persister=self._persist,
+    hub=self._hub,
+    strict=True,
+    validators={"title": lambda m: _TITLE_REQUIRED if not m.title.strip() else None},
+)
+```
+
+</details>
+
+<details>
+<summary>TypeScript</summary>
+
+```ts
+this.#form = new FormVM<NoteModel>({
+  initial: note,
+  persister: (m) => this.#persistAsync(m),
+  hub: this._hub,
+  strict: true,
+  validators: {
+    title: (m) => m.title.trim().length === 0 ? TITLE_REQUIRED : null,
+  },
+});
+```
+
+</details>
+
+<details>
+<summary>Swift</summary>
+
+```swift
+let form = FormVM<NoteModel>(
+    initial: note,
+    persister: { [weak self] n in
+        guard let self else { return }
+        try await self._repo.saveNote(n)
+    },
+    hub: hub,
+    strict: true,
+    validators: [
+        "title": { model in
+            model.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? Self.titleRequired
+                : nil
+        }
+    ]
+)
+```
+
+</details>
 
 ## 6.2.8.2.6. TypeScript Cloneability And Tableau Migration
 

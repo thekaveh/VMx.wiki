@@ -57,46 +57,61 @@ Relevant shipped surfaces:
 Use this primitive when you need a VM-backed modal result instead of a fixed
 host dialog verb.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    var modal = new ModalVM<string>("cancel");
-    modal.Dismiss("save");
-    var result = await modal.Completion;
-    ```
+```csharp
+var modal = new ModalVM<string>("cancel");
+modal.Dismiss("save");
+var result = await modal.Completion;
+```
 
-=== "Python"
+</details>
 
-    ```python
-    modal = ModalVM[str]("cancel")
-    modal.dismiss("save")
-    result = await modal.wait_result()
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+modal = ModalVM[str]("cancel")
+modal.dismiss("save")
+result = await modal.wait_result()
+```
 
-    ```ts
-    const modal = new ModalVM("cancel");
-    modal.dismiss("save");
-    const result = await modal.completion;
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    let modal = BasicModalVM<String>(cancellationResult: "cancel")
-    modal.dismiss("save")
-    let result = await modal.waitResult()
-    ```
+```ts
+const modal = new ModalVM("cancel");
+modal.dismiss("save");
+const result = await modal.completion;
+```
 
-=== "Rust"
+</details>
 
-    ```rust
-    let modal = ModalVm::new("cancel");
-    let completion = modal.completion();
-    modal.dismiss("save");
-    let result = completion.await;
-    ```
+<details>
+<summary>Swift</summary>
+
+```swift
+let modal = BasicModalVM<String>(cancellationResult: "cancel")
+modal.dismiss("save")
+let result = await modal.waitResult()
+```
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+```rust
+let modal = ModalVm::new("cancel");
+let completion = modal.completion();
+modal.dismiss("save");
+let result = completion.await;
+```
+
+</details>
 
 ## 6.2.8.6.6. Common Pitfalls
 

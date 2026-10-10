@@ -59,43 +59,55 @@ The Notes Workspace editor mode is the concrete showcase feature:
 Each editor keeps `"edit"` and `"preview"` in a `DiscriminatorVM` instead of
 spreading active-mode booleans across unrelated properties.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    private readonly DiscriminatorVM<string> _editorMode = new("edit");
-    public string EditorMode => _editorMode.ActiveKey;
-    public bool IsPreviewMode => _editorMode.IsActive("preview");
-    ```
+```csharp
+private readonly DiscriminatorVM<string> _editorMode = new("edit");
+public string EditorMode => _editorMode.ActiveKey;
+public bool IsPreviewMode => _editorMode.IsActive("preview");
+```
 
-=== "Python"
+</details>
 
-    ```python
-    self._editor_mode: DiscriminatorVM[str] = DiscriminatorVM("edit")
+<details>
+<summary>Python</summary>
 
-    @property
-    def is_preview_mode(self) -> bool:
-        return self._editor_mode.is_active("preview")
-    ```
+```python
+self._editor_mode: DiscriminatorVM[str] = DiscriminatorVM("edit")
 
-=== "TypeScript"
+@property
+def is_preview_mode(self) -> bool:
+    return self._editor_mode.is_active("preview")
+```
 
-    ```ts
-    readonly #editorMode = new DiscriminatorVM<EditorMode>("edit");
+</details>
 
-    get isPreviewMode(): boolean {
-      return this.#editorMode.isActive("preview");
-    }
-    ```
+<details>
+<summary>TypeScript</summary>
 
-=== "Swift"
+```ts
+readonly #editorMode = new DiscriminatorVM<EditorMode>("edit");
 
-    ```swift
-    private let _editorMode = DiscriminatorVM<String>(initial: "edit")
+get isPreviewMode(): boolean {
+  return this.#editorMode.isActive("preview");
+}
+```
 
-    public var isPreviewMode: Bool {
-        _editorMode.isActive("preview")
-    }
-    ```
+</details>
+
+<details>
+<summary>Swift</summary>
+
+```swift
+private let _editorMode = DiscriminatorVM<String>(initial: "edit")
+
+public var isPreviewMode: Bool {
+    _editorMode.isActive("preview")
+}
+```
+
+</details>
 
 ## 6.2.8.3.6. Common Pitfalls
 

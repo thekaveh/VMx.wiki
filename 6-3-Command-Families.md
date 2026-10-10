@@ -125,40 +125,55 @@ or when a binding adapter explicitly knows that a predicate may have changed.
 The method publishes one notification only: it does not call the predicate,
 execute the task, or start an async command.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    isDirty = true;
-    saveCommand.RaiseCanExecuteChanged();
-    ```
+```csharp
+isDirty = true;
+saveCommand.RaiseCanExecuteChanged();
+```
 
-=== "Python"
+</details>
 
-    ```python
-    is_dirty = True
-    save_command.raise_can_execute_changed()
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+is_dirty = True
+save_command.raise_can_execute_changed()
+```
 
-    ```ts
-    isDirty = true;
-    saveCommand.raiseCanExecuteChanged();
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    isDirty = true
-    saveCommand.raiseCanExecuteChanged()
-    ```
+```ts
+isDirty = true;
+saveCommand.raiseCanExecuteChanged();
+```
 
-=== "Rust"
+</details>
 
-    ```rust
-    is_dirty.store(true, Ordering::SeqCst);
-    save_command.raise_can_execute_changed();
-    ```
+<details>
+<summary>Swift</summary>
+
+```swift
+isDirty = true
+saveCommand.raiseCanExecuteChanged()
+```
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+```rust
+is_dirty.store(true, Ordering::SeqCst);
+save_command.raise_can_execute_changed();
+```
+
+</details>
 
 Repeated calls and trigger emissions remain additive. The same operation is
 available on parameterized and async relay commands, including while an async
@@ -173,17 +188,20 @@ command that needs imperative invalidation.
 
 Canonical relay-command shape:
 
-=== "TypeScript"
+<details open>
+<summary>TypeScript</summary>
 
-    ```ts
-    const save = RelayCommand.builder()
-      .predicate(() => form.isDirty && form.isValid)
-      .task(() => {
-        void form.approveAsync();
-      })
-      .triggers(currentChanged)
-      .build();
-    ```
+```ts
+const save = RelayCommand.builder()
+  .predicate(() => form.isDirty && form.isValid)
+  .task(() => {
+    void form.approveAsync();
+  })
+  .triggers(currentChanged)
+  .build();
+```
+
+</details>
 
 The same normative command structure appears across all catalog-complete source
 flavors with casing and trait-import changes. Rust's command-disposal and

@@ -1,12 +1,17 @@
 # 2. Installation
 
-VMx has five catalog-complete source flavors implementing spec 3.25.0. Their
-current package source versions are listed below; Rust 0.31.0
-declares `MIN_SPEC_VERSION = "3.25.0"`. All five implement the canonical
-concepts and behavior, with intentional flavor idioms documented by ADR; the
-completed [[Rust convergence ledger|12-Rust-Parity-Status]]
-records the focused 0.27.0 evidence. Public package availability can lag the
-source tree, so check the flavor README and registry before pinning a release.
+Python and Swift install from public registries. C#, TypeScript, the React
+adapter, and Rust are complete in source but not yet published, so a project
+uses them from a VMx checkout until their first registry release. Every flavor
+implements spec 3.25.0; check the flavor README and registry before pinning a
+release.
+
+Run the commands below from your own project's directory. The source-checkout
+commands assume VMx is cloned beside that project:
+
+```bash
+git clone https://github.com/thekaveh/VMx.git ../VMx
+```
 
 | Flavor     | Source tree   | Public package status               |
 | ---------- | ------------- | ----------------------------------- |
@@ -17,82 +22,97 @@ source tree, so check the flavor README and registry before pinning a release.
 | Swift      | v3.26.0       | SwiftPM release 3.24.0              |
 | Rust       | 0.31.0        | crates.io package not published yet |
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    The package command applies after the first NuGet publication:
+The package command applies after the first NuGet publication:
 
-    ```bash
-    dotnet add package VMx
-    ```
+```bash
+dotnet add package VMx
+```
 
-    Until then, clone VMx beside the consumer and use a project reference:
+Until then, clone VMx beside the consumer and use a project reference:
 
-    ```bash
-    dotnet add MyApp.csproj reference ../VMx/langs/csharp/src/VMx/VMx.csproj
-    ```
+```bash
+dotnet add MyApp.csproj reference ../VMx/langs/csharp/src/VMx/VMx.csproj
+```
 
-=== "Python"
+</details>
 
-    ```bash
-    pip install vmx
-    # or
-    uv add vmx
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```bash
+pip install vmx
+# or
+uv add vmx
+```
 
-    The registry command applies after the first npm publication:
+</details>
 
-    ```bash
-    npm install @thekaveh/vmx rxjs
+<details>
+<summary>TypeScript</summary>
 
-    # Official React bindings (after core and adapter publication)
-    npm install @thekaveh/vmx-react react use-sync-external-store
-    ```
+The registry command applies after the first npm publication:
 
-    Until then, clone VMx beside the consumer and install packed tarballs. Do
-    not link the live adapter directory: a source checkout's React dev dependency
-    can conflict with a React 18 consumer, while the tarball matches the public
-    package payload. Consumers upgrading an older VMx line should also read
-    [Upgrading TypeScript and React Consumers](getting-started/upgrading-typescript.md).
+```bash
+npm install @thekaveh/vmx rxjs
 
-    ```bash
-    npm --prefix ../VMx/langs/typescript ci
-    npm --prefix ../VMx/langs/typescript run build
-    npm --prefix ../VMx/packages/react ci
-    npm --prefix ../VMx/packages/react run build
-    mkdir -p /tmp/vmx-packs
-    npm pack ../VMx/langs/typescript --pack-destination /tmp/vmx-packs
-    npm pack ../VMx/packages/react --pack-destination /tmp/vmx-packs
-    npm install /tmp/vmx-packs/thekaveh-vmx-3.26.0.tgz \
-      /tmp/vmx-packs/thekaveh-vmx-react-0.1.1.tgz \
-      react rxjs use-sync-external-store
-    ```
+# Official React bindings (after core and adapter publication)
+npm install @thekaveh/vmx-react react use-sync-external-store
+```
 
-=== "Swift"
+Until then, clone VMx beside the consumer and install packed tarballs. Do
+not link the live adapter directory: a source checkout's React dev dependency
+can conflict with a React 18 consumer, while the tarball matches the public
+package payload. Consumers upgrading an older VMx line should also read
+[[Upgrading TypeScript and React Consumers|3-7-Upgrading-TypeScript-and-React-Consumers]].
 
-    ```swift
-    dependencies: [
-        .package(url: "https://github.com/thekaveh/VMx.git", from: "3.24.0")
-    ],
-    targets: [
-        .target(name: "MyApp", dependencies: [
-            .product(name: "VMx", package: "vmx")
-        ])
-    ]
-    ```
+```bash
+npm --prefix ../VMx/langs/typescript ci
+npm --prefix ../VMx/langs/typescript run build
+npm --prefix ../VMx/packages/react ci
+npm --prefix ../VMx/packages/react run build
+mkdir -p /tmp/vmx-packs
+npm pack ../VMx/langs/typescript --pack-destination /tmp/vmx-packs
+npm pack ../VMx/packages/react --pack-destination /tmp/vmx-packs
+npm install /tmp/vmx-packs/thekaveh-vmx-3.26.0.tgz \
+  /tmp/vmx-packs/thekaveh-vmx-react-0.1.1.tgz \
+  react rxjs use-sync-external-store
+```
 
-    SwiftPM resolves `v3.24.0`. The matching `swift-v3.24.0` GitHub Release
-    contains the Swift changelog notes. Supported floors are iOS 16, macOS 13,
-    tvOS 16, and watchOS 9.
+</details>
 
-=== "Rust"
+<details>
+<summary>Swift</summary>
 
-    Clone VMx beside the consumer and use the unpublished crate by path:
+```swift
+dependencies: [
+    .package(url: "https://github.com/thekaveh/VMx.git", from: "3.24.0")
+],
+targets: [
+    .target(name: "MyApp", dependencies: [
+        .product(name: "VMx", package: "vmx")
+    ])
+]
+```
 
-    ```toml
-    vmx-rs = { path = "../VMx/langs/rust" }
-    ```
+SwiftPM resolves `v3.24.0`. The matching `swift-v3.24.0` GitHub Release
+contains the Swift changelog notes. Supported floors are iOS 16, macOS 13,
+tvOS 16, and watchOS 9.
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+Clone VMx beside the consumer and use the unpublished crate by path:
+
+```toml
+vmx-rs = { path = "../VMx/langs/rust" }
+```
+
+</details>
 
 ## 2.1. Notes
 

@@ -82,58 +82,73 @@ The composite owns both child lifecycle and selection messaging:
 
 ## 6.2.5.5. Example
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    var tabs = CompositeVM<ComponentVM<TabModel>>.Builder()
-        .Name("tab-bar")
-        .Services(hub, dispatcher)
-        .Children(() => new[] { home, settings })
-        .Build();
-    ```
+```csharp
+var tabs = CompositeVM<ComponentVM<TabModel>>.Builder()
+    .Name("tab-bar")
+    .Services(hub, dispatcher)
+    .Children(() => new[] { home, settings })
+    .Build();
+```
 
-=== "Python"
+</details>
 
-    ```python
-    tabs = (
-        CompositeVM[ComponentVMOf[TabModel]]
-        .builder()
-        .name("tab-bar")
-        .services(hub, dispatcher)
-        .children(lambda: [home, settings])
-        .build()
-    )
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+tabs = (
+    CompositeVM[ComponentVMOf[TabModel]]
+    .builder()
+    .name("tab-bar")
+    .services(hub, dispatcher)
+    .children(lambda: [home, settings])
+    .build()
+)
+```
 
-    ```ts
-    const tabs = CompositeVM.builder<ComponentVMOf<TabModel>>()
-      .name("tab-bar")
-      .services(hub, dispatcher)
-      .children(() => [home, settings])
-      .build();
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    let tabs = try CompositeVM<ComponentVMOf<TabModel>>.builder()
-        .name("tab-bar")
-        .services(hub: hub, dispatcher: dispatcher)
-        .children { [home, settings] }
-        .build()
-    ```
+```ts
+const tabs = CompositeVM.builder<ComponentVMOf<TabModel>>()
+  .name("tab-bar")
+  .services(hub, dispatcher)
+  .children(() => [home, settings])
+  .build();
+```
 
-=== "Rust"
+</details>
 
-    ```rust
-    let tabs = CompositeVm::<ComponentVm<TabModel>>::builder()
-        .name("tab-bar")
-        .services(hub, dispatcher)
-        .children(|| vec![home.clone(), settings.clone()])
-        .build()?;
-    ```
+<details>
+<summary>Swift</summary>
+
+```swift
+let tabs = try CompositeVM<ComponentVMOf<TabModel>>.builder()
+    .name("tab-bar")
+    .services(hub: hub, dispatcher: dispatcher)
+    .children { [home, settings] }
+    .build()
+```
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+```rust
+let tabs = CompositeVm::<ComponentVm<TabModel>>::builder()
+    .name("tab-bar")
+    .services(hub, dispatcher)
+    .children(|| vec![home.clone(), settings.clone()])
+    .build()?;
+```
+
+</details>
 
 Rust ships both `CompositeVm` and `ModeledCompositeVm`; the completed Rust
 [[parity ledger|12-Rust-Parity-Status]]

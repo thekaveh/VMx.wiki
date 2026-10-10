@@ -36,23 +36,32 @@ scenario across C#, Python, TypeScript, and Swift only.
 
 ## 8.5.3. Run It
 
-=== "Smoke"
+<details open>
+<summary>Smoke</summary>
 
-    ```bash
-    cargo run --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml -- --smoke
-    ```
+```bash
+cargo run --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml -- --smoke
+```
 
-=== "Tests"
+</details>
 
-    ```bash
-    cargo test --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml
-    ```
+<details>
+<summary>Tests</summary>
 
-=== "Interactive"
+```bash
+cargo test --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml
+```
 
-    ```bash
-    cargo run --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml
-    ```
+</details>
+
+<details>
+<summary>Interactive</summary>
+
+```bash
+cargo run --locked --manifest-path examples/rust/tui/notes-showcase/Cargo.toml
+```
+
+</details>
 
 ## 8.5.4. MVVM Boundary
 

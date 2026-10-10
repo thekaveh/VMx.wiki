@@ -227,39 +227,48 @@ Put the collection scope inside the hub scope. The collection emits its one
 reset into the hub queue, sibling viewmodels enqueue their own typed messages,
 and observers receive the complete FIFO only after both scopes close.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    hub.Batch(() =>
-    {
-        using var update = notes.BatchUpdate();
-        notes.Add(first);
-        notes.Add(second);
-        summary.Model = BuildSummary(notes);
-    });
-    ```
+```csharp
+hub.Batch(() =>
+{
+    using var update = notes.BatchUpdate();
+    notes.Add(first);
+    notes.Add(second);
+    summary.Model = BuildSummary(notes);
+});
+```
 
-=== "Python"
+</details>
 
-    ```python
-    with hub.batch():
-        with notes.batch_update():
-            notes.append(first)
-            notes.append(second)
-        summary.model = build_summary(notes)
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+with hub.batch():
+    with notes.batch_update():
+        notes.append(first)
+        notes.append(second)
+    summary.model = build_summary(notes)
+```
 
-    ```typescript
-    hub.batch(() => {
-      notes.withBatch(() => {
-        notes.add(first);
-        notes.add(second);
-      });
-      summary.model = buildSummary(notes);
-    });
-    ```
+</details>
+
+<details>
+<summary>TypeScript</summary>
+
+```typescript
+hub.batch(() => {
+  notes.withBatch(() => {
+    notes.add(first);
+    notes.add(second);
+  });
+  summary.model = buildSummary(notes);
+});
+```
+
+</details>
 
 ### 6.6.7.2. Tableau Migration And Performance Trace
 
@@ -308,12 +317,15 @@ from `N` executions to one while retaining the full event stream.
 
 The Quickstart flow shows the minimal service pair every VM needs:
 
-=== "Python"
+<details open>
+<summary>Python</summary>
 
-    ```python
-    hub = MessageHub()
-    dispatcher = RxDispatcher.immediate()
-    ```
+```python
+hub = MessageHub()
+dispatcher = RxDispatcher.immediate()
+```
+
+</details>
 
 From there, higher-level examples add `INotificationHub` and `IDialogService`
 only where the workflow requires them.

@@ -3,159 +3,174 @@
 Each flavor exposes the same shape: wire a message hub and dispatcher, build a
 leaf `ComponentVM`, then compose child tabs in a `CompositeVM`.
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    IMessageHub hub = new MessageHub();
-    IDispatcher dispatcher = RxDispatcher.Immediate();
+```csharp
+IMessageHub hub = new MessageHub();
+IDispatcher dispatcher = RxDispatcher.Immediate();
 
-    var homeTab = ComponentVM<TabModel>.Builder()
-        .Name("home-tab")
-        .Model(new TabModel("Home"))
-        .Services(hub, dispatcher)
-        .Build();
+var homeTab = ComponentVM<TabModel>.Builder()
+    .Name("home-tab")
+    .Model(new TabModel("Home"))
+    .Services(hub, dispatcher)
+    .Build();
 
-    var settingsTab = ComponentVM<TabModel>.Builder()
-        .Name("settings-tab")
-        .Model(new TabModel("Settings"))
-        .Services(hub, dispatcher)
-        .Build();
+var settingsTab = ComponentVM<TabModel>.Builder()
+    .Name("settings-tab")
+    .Model(new TabModel("Settings"))
+    .Services(hub, dispatcher)
+    .Build();
 
-    var tabs = CompositeVM<ComponentVM<TabModel>>.Builder()
-        .Name("tab-bar")
-        .Services(hub, dispatcher)
-        .Children(() => [homeTab, settingsTab])
-        .Build();
+var tabs = CompositeVM<ComponentVM<TabModel>>.Builder()
+    .Name("tab-bar")
+    .Services(hub, dispatcher)
+    .Children(() => [homeTab, settingsTab])
+    .Build();
 
-    tabs.Construct();
-    tabs.Current = settingsTab;
-    ```
+tabs.Construct();
+tabs.Current = settingsTab;
+```
 
-=== "Python"
+</details>
 
-    ```python
-    hub = MessageHub()
-    dispatcher = RxDispatcher.immediate()
+<details>
+<summary>Python</summary>
 
-    home_tab = (
-        ComponentVMOf.builder()
-        .name("home-tab")
-        .model(TabModel("Home"))
-        .services(hub, dispatcher)
-        .build()
-    )
+```python
+hub = MessageHub()
+dispatcher = RxDispatcher.immediate()
 
-    settings_tab = (
-        ComponentVMOf.builder()
-        .name("settings-tab")
-        .model(TabModel("Settings"))
-        .services(hub, dispatcher)
-        .build()
-    )
+home_tab = (
+    ComponentVMOf.builder()
+    .name("home-tab")
+    .model(TabModel("Home"))
+    .services(hub, dispatcher)
+    .build()
+)
 
-    tabs = (
-        CompositeVM.builder()
-        .name("tab-bar")
-        .services(hub, dispatcher)
-        .children(lambda: [home_tab, settings_tab])
-        .build()
-    )
+settings_tab = (
+    ComponentVMOf.builder()
+    .name("settings-tab")
+    .model(TabModel("Settings"))
+    .services(hub, dispatcher)
+    .build()
+)
 
-    tabs.construct()
-    tabs.current = settings_tab
-    ```
+tabs = (
+    CompositeVM.builder()
+    .name("tab-bar")
+    .services(hub, dispatcher)
+    .children(lambda: [home_tab, settings_tab])
+    .build()
+)
 
-=== "TypeScript"
+tabs.construct()
+tabs.current = settings_tab
+```
 
-    ```ts
-    const hub = new MessageHub();
-    const dispatcher = RxDispatcher.immediate();
+</details>
 
-    const homeTab = ComponentVMOf.builder<TabModel>()
-      .name("home-tab")
-      .model({ title: "Home" })
-      .services(hub, dispatcher)
-      .build();
+<details>
+<summary>TypeScript</summary>
 
-    const settingsTab = ComponentVMOf.builder<TabModel>()
-      .name("settings-tab")
-      .model({ title: "Settings" })
-      .services(hub, dispatcher)
-      .build();
+```ts
+const hub = new MessageHub();
+const dispatcher = RxDispatcher.immediate();
 
-    const tabs = CompositeVM.builder<ComponentVMOf<TabModel>>()
-      .name("tab-bar")
-      .services(hub, dispatcher)
-      .children(() => [homeTab, settingsTab])
-      .build();
+const homeTab = ComponentVMOf.builder<TabModel>()
+  .name("home-tab")
+  .model({ title: "Home" })
+  .services(hub, dispatcher)
+  .build();
 
-    tabs.construct();
-    tabs.current = settingsTab;
-    ```
+const settingsTab = ComponentVMOf.builder<TabModel>()
+  .name("settings-tab")
+  .model({ title: "Settings" })
+  .services(hub, dispatcher)
+  .build();
 
-=== "Swift"
+const tabs = CompositeVM.builder<ComponentVMOf<TabModel>>()
+  .name("tab-bar")
+  .services(hub, dispatcher)
+  .children(() => [homeTab, settingsTab])
+  .build();
 
-    ```swift
-    let hub = MessageHub()
-    let dispatcher = ImmediateDispatcher.INSTANCE
+tabs.construct();
+tabs.current = settingsTab;
+```
 
-    let homeTab = try ComponentVMOf<TabModel>.builder()
-        .name("home-tab")
-        .model(TabModel(title: "Home"))
-        .services(hub: hub, dispatcher: dispatcher)
-        .build()
+</details>
 
-    let settingsTab = try ComponentVMOf<TabModel>.builder()
-        .name("settings-tab")
-        .model(TabModel(title: "Settings"))
-        .services(hub: hub, dispatcher: dispatcher)
-        .build()
+<details>
+<summary>Swift</summary>
 
-    let tabs = try CompositeVM<ComponentVMOf<TabModel>>.builder()
-        .name("tab-bar")
-        .services(hub: hub, dispatcher: dispatcher)
-        .children { [homeTab, settingsTab] }
-        .build()
+```swift
+let hub = MessageHub()
+let dispatcher = ImmediateDispatcher.INSTANCE
 
-    try tabs.construct()
-    tabs.current = settingsTab
-    ```
+let homeTab = try ComponentVMOf<TabModel>.builder()
+    .name("home-tab")
+    .model(TabModel(title: "Home"))
+    .services(hub: hub, dispatcher: dispatcher)
+    .build()
 
-=== "Rust"
+let settingsTab = try ComponentVMOf<TabModel>.builder()
+    .name("settings-tab")
+    .model(TabModel(title: "Settings"))
+    .services(hub: hub, dispatcher: dispatcher)
+    .build()
 
-    ```rust
-    use vmx::{ComponentVm, CompositeVm, MessageHub, NullDispatcher, VmxResult};
+let tabs = try CompositeVM<ComponentVMOf<TabModel>>.builder()
+    .name("tab-bar")
+    .services(hub: hub, dispatcher: dispatcher)
+    .children { [homeTab, settingsTab] }
+    .build()
 
-    #[derive(Clone, PartialEq)]
-    struct TabModel {
-        title: String,
-    }
+try tabs.construct()
+tabs.current = settingsTab
+```
 
-    fn main() -> VmxResult<()> {
-        let hub = MessageHub::new();
-        let dispatcher = NullDispatcher::new();
+</details>
 
-        let home_tab = ComponentVm::with_model(
-            "home-tab",
-            TabModel { title: "Home".to_string() },
-            hub.clone(),
-            dispatcher,
-        );
-        let settings_tab = ComponentVm::with_model(
-            "settings-tab",
-            TabModel { title: "Settings".to_string() },
-            hub.clone(),
-            dispatcher,
-        );
+<details>
+<summary>Rust</summary>
 
-        let tabs = CompositeVm::with_services("tab-bar", hub, dispatcher);
-        tabs.add(home_tab.clone())?;
-        tabs.add(settings_tab.clone())?;
+```rust
+use vmx::{ComponentVm, CompositeVm, MessageHub, NullDispatcher, VmxResult};
 
-        tabs.construct()?;
-        tabs.select_component(&settings_tab)
-    }
-    ```
+#[derive(Clone, PartialEq)]
+struct TabModel {
+    title: String,
+}
+
+fn main() -> VmxResult<()> {
+    let hub = MessageHub::new();
+    let dispatcher = NullDispatcher::new();
+
+    let home_tab = ComponentVm::with_model(
+        "home-tab",
+        TabModel { title: "Home".to_string() },
+        hub.clone(),
+        dispatcher,
+    );
+    let settings_tab = ComponentVm::with_model(
+        "settings-tab",
+        TabModel { title: "Settings".to_string() },
+        hub.clone(),
+        dispatcher,
+    );
+
+    let tabs = CompositeVm::with_services("tab-bar", hub, dispatcher);
+    tabs.add(home_tab.clone())?;
+    tabs.add(settings_tab.clone())?;
+
+    tabs.construct()?;
+    tabs.select_component(&settings_tab)
+}
+```
+
+</details>
 
 ## 3.1.1. What This Shows
 

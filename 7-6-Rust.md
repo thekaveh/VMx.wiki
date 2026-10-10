@@ -179,28 +179,36 @@ ID rather than on every render frame.
 
 ## 7.6.5. Local Use
 
-=== "Cargo.toml"
+With VMx cloned beside your project, depend on the crate by path:
 
-    ```toml
-    [dependencies]
-    vmx-rs = { path = "langs/rust" }
-    ```
+<details open>
+<summary>Cargo.toml</summary>
 
-=== "Rust"
+```toml
+[dependencies]
+vmx-rs = { path = "../VMx/langs/rust" }
+```
 
-    ```rust
-    use vmx::{Command, ComponentVm, MessageHub, NullDispatcher, RelayCommand, VmxResult};
+</details>
 
-    fn main() -> VmxResult<()> {
-        let hub = MessageHub::new();
-        let dispatcher = NullDispatcher::new();
-        let vm = ComponentVm::with_services("hello-rust", hub, dispatcher);
+<details>
+<summary>Rust</summary>
 
-        vm.construct()?;
-        RelayCommand::new(|| println!("Hello from VMx Rust")).execute();
-        vm.dispose()
-    }
-    ```
+```rust
+use vmx::{Command, ComponentVm, MessageHub, NullDispatcher, RelayCommand, VmxResult};
+
+fn main() -> VmxResult<()> {
+    let hub = MessageHub::new();
+    let dispatcher = NullDispatcher::new();
+    let vm = ComponentVm::with_services("hello-rust", hub, dispatcher);
+
+    vm.construct()?;
+    RelayCommand::new(|| println!("Hello from VMx Rust")).execute();
+    vm.dispose()
+}
+```
+
+</details>
 
 ## 7.6.6. Development
 

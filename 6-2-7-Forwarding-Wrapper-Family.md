@@ -56,58 +56,73 @@ inner VM's behavior unless an override changes it. In practice this means:
 The key design point is that the wrapper changes behavior by composition, not by
 copying or re-implementing the wrapped VM:
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    private sealed class HintOverrideVM : ForwardingComponentVM<string>
-    {
-        public HintOverrideVM(IComponentVM<string> inner) : base(inner) { }
-        public override string Hint => "OVERRIDE";
-    }
-    ```
+```csharp
+private sealed class HintOverrideVM : ForwardingComponentVM<string>
+{
+    public HintOverrideVM(IComponentVM<string> inner) : base(inner) { }
+    public override string Hint => "OVERRIDE";
+}
+```
 
-=== "Python"
+</details>
 
-    ```python
-    class HintOverrideVM(ForwardingComponentVM[str]):
-        @property
-        def hint(self) -> str:
-            return "OVERRIDE"
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+class HintOverrideVM(ForwardingComponentVM[str]):
+    @property
+    def hint(self) -> str:
+        return "OVERRIDE"
+```
 
-    ```ts
-    class HintOverrideVM extends ForwardingComponentVM<string> {
-      override get hint(): string {
-        return "OVERRIDE";
-      }
-    }
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    final class ModeledHintOverrideVM: ForwardingComponentVM<String> {
-        override var modeledHint: String { "OVERRIDE" }
-    }
-    ```
+```ts
+class HintOverrideVM extends ForwardingComponentVM<string> {
+  override get hint(): string {
+    return "OVERRIDE";
+  }
+}
+```
 
-=== "Rust"
+</details>
 
-    ```rust
-    let inner = ComponentVm::with_model(
-        "inner",
-        "model",
-        MessageHub::new(),
-        NullDispatcher::new(),
-    );
-    let first = ForwardingComponentVm::new(inner)
-        .with_hint_override(|| Some("OVERRIDE".to_string()));
-    let forwarding = ForwardingComponentVm::wrap(first);
+<details>
+<summary>Swift</summary>
 
-    assert_eq!(forwarding.hint().as_deref(), Some("OVERRIDE"));
-    ```
+```swift
+final class ModeledHintOverrideVM: ForwardingComponentVM<String> {
+    override var modeledHint: String { "OVERRIDE" }
+}
+```
+
+</details>
+
+<details>
+<summary>Rust</summary>
+
+```rust
+let inner = ComponentVm::with_model(
+    "inner",
+    "model",
+    MessageHub::new(),
+    NullDispatcher::new(),
+);
+let first = ForwardingComponentVm::new(inner)
+    .with_hint_override(|| Some("OVERRIDE".to_string()));
+let forwarding = ForwardingComponentVm::wrap(first);
+
+assert_eq!(forwarding.hint().as_deref(), Some("OVERRIDE"));
+```
+
+</details>
 
 Swift is the explicit divergence here: `name` and `hint` are stored `let`
 properties on `ComponentVMBase`, so the nearest overridable analog is

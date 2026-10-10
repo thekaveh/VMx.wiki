@@ -52,33 +52,45 @@ should be part of a rendered notification stream rather than a host modal.
 When you do want the confirmation inside the notification stream, the direct
 library surface is:
 
-=== "C#"
+<details open>
+<summary>C#</summary>
 
-    ```csharp
-    using var vm = new ConfirmationVM(notification, hub, scheduler);
-    vm.RejectCommand.Execute(null);
-    ```
+```csharp
+using var vm = new ConfirmationVM(notification, hub, scheduler);
+vm.RejectCommand.Execute(null);
+```
 
-=== "Python"
+</details>
 
-    ```python
-    vm = ConfirmationVM(notification=notif, hub=hub, scheduler=scheduler)
-    vm.reject_command.execute()
-    ```
+<details>
+<summary>Python</summary>
 
-=== "TypeScript"
+```python
+vm = ConfirmationVM(notification=notif, hub=hub, scheduler=scheduler)
+vm.reject_command.execute()
+```
 
-    ```ts
-    const vm = new ConfirmationVM(notif, hub, scheduler);
-    vm.rejectCommand.execute();
-    ```
+</details>
 
-=== "Swift"
+<details>
+<summary>TypeScript</summary>
 
-    ```swift
-    let vm = ConfirmationVM(notification: notif, hub: hub, scheduler: scheduler)
-    vm.rejectCommand.execute()
-    ```
+```ts
+const vm = new ConfirmationVM(notif, hub, scheduler);
+vm.rejectCommand.execute();
+```
+
+</details>
+
+<details>
+<summary>Swift</summary>
+
+```swift
+let vm = ConfirmationVM(notification: notif, hub: hub, scheduler: scheduler)
+vm.rejectCommand.execute()
+```
+
+</details>
 
 ## 6.2.8.5.6. Common Pitfalls
 
