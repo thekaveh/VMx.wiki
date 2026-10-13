@@ -35,7 +35,7 @@ language.
 ## 7.1.4. Common Rules
 
 - All five catalog-complete source flavors target the same VM family model and
-  413-ID library conformance catalog. The completed
+  425-ID library conformance catalog. The completed
   [[Rust convergence ledger|12-Rust-Parity-Status]]
   records its focused 0.27.0 public-surface and behavior evidence.
 - Public naming follows ADR-0006: PascalCase in C#, snake_case in Python,
