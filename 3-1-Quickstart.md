@@ -1,12 +1,20 @@
 # 3.1. Quickstart
 
 Each flavor exposes the same shape: wire a message hub and dispatcher, build a
-leaf `ComponentVM`, then compose child tabs in a `CompositeVM`.
+leaf `ComponentVM`, then compose child tabs in a `CompositeVM`. Names follow
+each language's idiom, and the construction and selection behavior is the same
+in every flavor. Each snippet is a complete program. The C# snippet uses
+top-level statements, and the Swift snippet runs in a throwing context such as
+`main.swift`.
 
 <details open>
 <summary>C#</summary>
 
 ```csharp
+using VMx.Components;
+using VMx.Composites;
+using VMx.Services;
+
 IMessageHub hub = new MessageHub();
 IDispatcher dispatcher = RxDispatcher.Immediate();
 
@@ -30,6 +38,8 @@ var tabs = CompositeVM<ComponentVM<TabModel>>.Builder()
 
 tabs.Construct();
 tabs.Current = settingsTab;
+
+public record TabModel(string Title);
 ```
 
 </details>
@@ -38,11 +48,22 @@ tabs.Current = settingsTab;
 <summary>Python</summary>
 
 ```python
-hub = MessageHub()
+from dataclasses import dataclass
+
+from vmx.components import ComponentVMOf
+from vmx.composites import CompositeVM
+from vmx.messages import Message
+from vmx.services import MessageHub, RxDispatcher
+
+@dataclass(frozen=True)
+class TabModel:
+    title: str
+
+hub: MessageHub[Message] = MessageHub()
 dispatcher = RxDispatcher.immediate()
 
 home_tab = (
-    ComponentVMOf.builder()
+    ComponentVMOf[TabModel].builder()
     .name("home-tab")
     .model(TabModel("Home"))
     .services(hub, dispatcher)
@@ -50,7 +71,7 @@ home_tab = (
 )
 
 settings_tab = (
-    ComponentVMOf.builder()
+    ComponentVMOf[TabModel].builder()
     .name("settings-tab")
     .model(TabModel("Settings"))
     .services(hub, dispatcher)
@@ -58,7 +79,7 @@ settings_tab = (
 )
 
 tabs = (
-    CompositeVM.builder()
+    CompositeVM[ComponentVMOf[TabModel]].builder()
     .name("tab-bar")
     .services(hub, dispatcher)
     .children(lambda: [home_tab, settings_tab])
@@ -75,6 +96,12 @@ tabs.current = settings_tab
 <summary>TypeScript</summary>
 
 ```ts
+import { ComponentVMOf, CompositeVM, MessageHub, RxDispatcher } from "@thekaveh/vmx";
+
+interface TabModel {
+  title: string;
+}
+
 const hub = new MessageHub();
 const dispatcher = RxDispatcher.immediate();
 
@@ -106,6 +133,12 @@ tabs.current = settingsTab;
 <summary>Swift</summary>
 
 ```swift
+import VMx
+
+struct TabModel: Equatable {
+    let title: String
+}
+
 let hub = MessageHub()
 let dispatcher = ImmediateDispatcher.INSTANCE
 
@@ -171,9 +204,3 @@ fn main() -> VmxResult<()> {
 ```
 
 </details>
-
-## 3.1.1. What This Shows
-
-- One spec and five idiomatic source surfaces.
-- Builders/direct construction stay idiomatic per flavor.
-- Construction and selection semantics stay aligned even as naming changes.

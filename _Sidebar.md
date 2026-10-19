@@ -73,5 +73,4 @@
 - [[10. Specification & Conformance|10-Specification-Conformance]]
 - [[11. Contributing & Releases|11-Contributing-Releases]]
 - [[12. Rust Parity Status|12-Rust-Parity-Status]]
-- [[13. Concurrency Test Audit|13-Concurrency-Test-Audit]]
-- [[14. Performance Methodology|14-Performance-Methodology]]
+- [[13. Performance Methodology|13-Performance-Methodology]]

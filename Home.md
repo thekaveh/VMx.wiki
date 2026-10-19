@@ -25,6 +25,10 @@
     <p class="vmx-card-title"><a href="5-1-Architecture-Map">Architecture Map</a></p>
     <p>Walk the system, class, and lifecycle diagrams, then browse the full gallery.</p>
   </div>
+  <div class="vmx-card">
+    <p class="vmx-card-title"><a href="4-Core-Concepts">Core Concepts</a></p>
+    <p>Learn the lifecycle, ownership, messaging, and the complete framework surface.</p>
+  </div>
 </div>
 
 ## 1.1. Availability
@@ -43,7 +47,8 @@ them from a VMx checkout.
 | Rust          | Not yet published to crates.io     | 0.35.0      |
 
 A source line can be ahead of its public package.
-[[Installation|2-Installation]] shows how to use each flavor today.
+[[Installation|2-Installation]] shows how to install each flavor from a package
+or from a VMx checkout.
 
 ## 1.2. Why VMx
 
@@ -56,14 +61,3 @@ A source line can be ahead of its public package.
 - The core makes no UI assumption; the
   [[integration recipes|9-1-Integration-Recipes]] bind it to desktop, terminal, and
   web hosts.
-
-## 1.3. Start Here
-
-- [[Installation|2-Installation]] — install a public package or reference a
-  VMx checkout.
-- [[Quickstart|3-1-Quickstart]] — build the same small viewmodel tree
-  in each flavor.
-- [[Core Concepts|4-Core-Concepts]] — lifecycle, ownership, messaging, and the
-  complete framework surface.
-- [[Architecture Map|5-1-Architecture-Map]] — the system, class, and lifecycle
-  diagrams.

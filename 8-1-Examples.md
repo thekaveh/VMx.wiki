@@ -8,23 +8,23 @@ Workspace portfolio.
 
 - [[Notes Workspace|8-3-Notes-Workspace]] for the full stable four-flavor scenario.
 - [[Example Diagram Gallery|8-2-Example-Diagram-Gallery]] for one generated VMx
-  architecture diagram per committed example app.
+  architecture diagram per committed example app, except the NiceGUI page.
 - [[Rust TUI Notes Showcase|8-5-Rust-TUI-Notes-Showcase]] for the Rust-native
   full MVVM terminal example.
 - [[VM Layer Map|8-4-VM-Layer-Map]] when you want the component-to-VM
   mapping first.
-- [[Smaller Examples|8-9-Smaller-Examples]] for console, WPF, tkinter, and
-  inspector demos.
+- [[Smaller Examples|8-9-Smaller-Examples]] for the C#, Python, TypeScript, and
+  Rust console demos, plus the WPF, tkinter, inspector, and NiceGUI demos.
 
-## 8.1.2. Current Portfolio
+## 8.1.2. Portfolio
 
-| Flavor     | Small demos                                          | Scenario role             |
-| ---------- | ---------------------------------------------------- | ------------------------- |
-| C#         | Console `HelloVMx`, WPF Todo                         | Avalonia flagship         |
-| Python     | Console `hello-vmx`, tkinter Todo, Textual Inspector | Textual flagship          |
-| TypeScript | Console `hello-vmx`                                  | React flagship            |
-| Swift      | none beyond the flagship today                       | SwiftUI flagship          |
-| Rust       | Console `hello-vmx`                                  | Reduced Ratatui companion |
+| Flavor     | Small demos                                          | Scenario role                               |
+| ---------- | ---------------------------------------------------- | ------------------------------------------- |
+| C#         | Console `HelloVMx`, WPF Todo                         | Avalonia flagship                           |
+| Python     | Console `hello_vmx`, tkinter Todo, Textual Inspector | Textual flagship, NiceGUI host over its VMs |
+| TypeScript | Console `hello-vmx`                                  | React flagship                              |
+| Swift      | none beyond the flagship                             | SwiftUI flagship                            |
+| Rust       | Console `hello-vmx`                                  | Reduced Ratatui companion                   |
 
 ## 8.1.3. Reading Strategy
 
