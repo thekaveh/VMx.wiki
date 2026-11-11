@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/vmx-poster.png" alt="VMx framework across C#, Python, TypeScript, Swift, and Rust" width="100%">
+  <img src="/thekaveh/VMx/wiki/assets/vmx-poster.png" alt="VMx framework across C#, Python, TypeScript, Swift, and Rust" width="100%">
 </p>
 
 <h1 align="center">1. VMx</h1>
@@ -14,19 +14,19 @@
 
 <div class="vmx-card-grid">
   <div class="vmx-card">
-    <p class="vmx-card-title"><a href="2-Installation">Install</a></p>
+    <p class="vmx-card-title"><a href="/thekaveh/VMx/wiki/Installation">Install</a></p>
     <p>Install a public package or reference a VMx checkout, flavor by flavor.</p>
   </div>
   <div class="vmx-card">
-    <p class="vmx-card-title"><a href="3-1-Quickstart">Quickstart</a></p>
+    <p class="vmx-card-title"><a href="/thekaveh/VMx/wiki/Quickstart">Quickstart</a></p>
     <p>Build the shared component-plus-composite contract in each idiomatic flavor.</p>
   </div>
   <div class="vmx-card">
-    <p class="vmx-card-title"><a href="5-1-Architecture-Map">Architecture Map</a></p>
+    <p class="vmx-card-title"><a href="/thekaveh/VMx/wiki/Architecture-Map">Architecture Map</a></p>
     <p>Walk the system, class, and lifecycle diagrams, then browse the full gallery.</p>
   </div>
   <div class="vmx-card">
-    <p class="vmx-card-title"><a href="4-Core-Concepts">Core Concepts</a></p>
+    <p class="vmx-card-title"><a href="/thekaveh/VMx/wiki/Core-Concepts">Core Concepts</a></p>
     <p>Learn the lifecycle, ownership, messaging, and the complete framework surface.</p>
   </div>
 </div>
@@ -47,7 +47,7 @@ them from a VMx checkout.
 | Rust          | Not yet published to crates.io     | 0.37.0      |
 
 A source line can be ahead of its public package.
-[[Installation|2-Installation]] shows how to install each flavor from a package
+[[Installation|Installation]] shows how to install each flavor from a package
 or from a VMx checkout.
 
 ## 1.2. Why VMx
@@ -59,5 +59,5 @@ or from a VMx checkout.
 - Each flavor keeps its language's naming and concurrency idioms instead of a
   lowest-common-denominator API.
 - The core makes no UI assumption; the
-  [[integration recipes|9-1-Integration-Recipes]] bind it to desktop, terminal, and
+  [[integration recipes|Integration-Recipes]] bind it to desktop, terminal, and
   web hosts.

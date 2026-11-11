@@ -1,0 +1,145 @@
+# 7.3. Python
+
+## 7.3.1. Snapshot
+
+- Install and package status: see [[Installation|Installation]] and
+  [[Availability|Home#11-availability]].
+- Supported Python: 3.10 through 3.14; the package is `mypy --strict` clean
+- Notifications: the opt-in `vmx.notifications` subpackage
+- Reactive primitive: `reactivex`
+- Naming idiom: snake_case
+- Hub delivery: see
+  [[Callback-Safe Transition Ordering|Lifecycle-Messaging#542-callback-safe-transition-ordering]]
+
+## 7.3.2. What To Reach For
+
+Python is the most direct fit when you want a typed but lightweight VM layer
+for services, CLIs, TUIs, or desktop adapters without leaving idiomatic
+dataclass and protocol-based code.
+
+## 7.3.3. Serviced Collections
+
+`ServicedObservableCollection[T]` exposes local
+`on_collection_changed` events and optionally forwards the same change to a
+hub:
+
+```python
+notes = ServicedObservableCollection[Note](hub)
+notes.append(first)
+notes.append(second)
+removed = notes.remove_at(-1)      # negative list index is accepted
+old = notes.replace(-1, revised)   # returns the former item
+notes.append(second)
+notes.move(0, len(notes) - 1)      # move indices are strict and nonnegative
+notes.replace_all(server_snapshot) # one Reset
+```
+
+List-style `remove(value)` removes the first match, returns `None`, and raises
+`ValueError` when missing. `remove_at` and `replace` accept normal negative
+indices, return the removed or old item, and report a resolved nonnegative
+message position. `move` rejects negative and out-of-range positions with
+`IndexError`. Messages expose `index`, `old_index`, and `new_index`. The
+[[Serviced Mutation Contract|Builders-Collections-Tree-Utilities#677-serviced-mutation-contract]]
+gives the shared rules for no-op cases, delivery order, and item ownership.
+
+Use `ObservableList[T]` when you need batch scopes and the `Count` channel.
+
+Use `KeyedServicedObservableCollection[TKey, T]` when the same sequence needs
+captured-key lookup and upsert without snapshot scans:
+
+```python
+notes_by_id = KeyedServicedObservableCollection[str, Note](
+    lambda note: note.id,
+    hub,
+)
+notes_by_id.append(first)
+note = notes_by_id.get(first.id)
+added = notes_by_id.upsert(revised)  # False: Replace at the same position
+removed = notes_by_id.delete(first.id)
+```
+
+`contains_key` tests membership. The type retains the full `MutableSequence`
+integer and slice surface; slice assignment/deletion and `reverse()` validate
+and commit atomically.
+
+Mutating `id` does not rekey the membership. The
+[[Keyed Serviced Mutation Contract|Builders-Collections-Tree-Utilities#678-keyed-serviced-mutation-contract]]
+gives the shared rules for captured keys, atomic failures, costs, and hub
+delivery.
+
+## 7.3.4. Imperative Engine Bridge
+
+`subscribe_value` returns Reactivex's `DisposableBase` and uses `==` unless an
+`equality=` callable is supplied:
+
+```python
+from reactivex.abc import DisposableBase
+
+from vmx import subscribe_value
+
+
+def apply_exposure(exposure: float, _previous_exposure: float) -> None:
+    material.uniforms.exposure.value = exposure
+
+
+exposure_subscription: DisposableBase = subscribe_value(
+    camera_vm,
+    lambda vm: vm.model.exposure,
+    apply_exposure,
+    fire_immediately=True,
+)
+
+# Host adapter disposal:
+exposure_subscription.dispose()
+```
+
+The
+[[Imperative Selected-State Bridge|Services-Messages-Dispatching#666-imperative-selected-state-bridge]]
+gives the shared callback, reevaluation, and ownership rules.
+
+## 7.3.5. Async Resource Operation Loops
+
+`AsyncResourceVM.load_command.execute()` supports a synchronous caller with no
+running event loop. VMx starts that operation on its shared daemon loop, records
+the actual operation loop, and returns immediately. Later `cancel()` or
+`dispose()` invalidates resource state synchronously, while the operation's
+native asyncio signalling and callback registration run on that recorded loop.
+Command settlement may follow the state change.
+
+This loop-affinity bridge does not move state or cleanup notifications to a UI
+scheduler; they keep their ordinary calling-context rules. For an
+application-owned loop, stop admissions, cancel, and drain while the loop can
+still run, then close it. VMx cannot finish pending tasks or force their
+`finally` blocks after the loop is closed. Applications do not own or close the
+VMx shared daemon loop. See the
+[[central scheduling and shutdown guidance|Services-Messages-Dispatching#669-python-asyncio-dispatcher-ownership]]
+and the [[disposal contract|Disposal-Contract]].
+
+## 7.3.6. Pointers
+
+- Flavor README:
+  langs/python/README.md
+- Getting started guide:
+  [[Getting Started with VMx — Python|Getting-Started-with-VMx-Python]]
+- Example portfolio:
+  [[Examples overview|Examples]]
+- Flagship Notes Workspace:
+  [[Notes Workspace|Notes-Workspace]]
+- Textual recipe:
+  [[Textual Integration|Textual-Integration]]
+
+## 7.3.7. Current Example Coverage
+
+- Console: `examples/python/console/hello_vmx/`
+- tkinter Todo app: `examples/python/tk/todo_app/`
+- Textual inspector: `examples/python/textual/inspector/`
+- Textual flagship: `examples/python/textual/notes_showcase/`
+- NiceGUI web page over the flagship's view-models:
+  `examples/python/nicegui/notes_showcase/`
+
+The flagship and inspector are the fastest way to see the hub, lifecycle, and
+tree helpers under a real host.
+
+None of these sample applications calls Python `AsyncResourceVM`. The tracked
+`langs/python/tests/unit/state/test_async_resource_threading.py`
+is the runnable coverage for caller-thread cancellation and disposal.
