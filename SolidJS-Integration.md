@@ -19,7 +19,7 @@ Wire a `ComponentVMOf<M>` to a Solid component through `createSignal` and
 | `createMemo(() => ...)`              | `DerivedProperty<T>` / `fromSources` |
 | `onCleanup(() => cleanup)`           | dispose the subscription             |
 
-A [[`republishModel()` announcement keeps the same reference|Integration-Recipes#914-republished-models-keep-their-reference]],
+A [`republishModel()` announcement keeps the same reference](Integration-Recipes#914-republished-models-keep-their-reference),
 and a signal with the default `===` equality skips it. The hook creates the
 signal with `equals: false`. Messages for another VM or another property are
 filtered out.

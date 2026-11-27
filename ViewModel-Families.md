@@ -24,12 +24,12 @@ The family map is the quickest ownership comparison:
 
 | Family                                               | Best fit                              | Owns children  | Owns selection      | Child shape                |
 | ---------------------------------------------------- | ------------------------------------- | -------------- | ------------------- | -------------------------- |
-| [[Component|Component-Family]]                     | Addressable leaf                      | No             | Through parent only | None                       |
-| [[Composite|Composite-Family]]                     | Ordered selectable collection         | Yes            | Yes (`Current`)     | Homogeneous                |
-| [[Group|Group-Family]]                             | Ordered peer collection               | Yes            | No                  | Homogeneous                |
-| [[Aggregate|Aggregate-Family]]                     | Fixed dashboard/workspace shell       | Yes            | No                  | Heterogeneous, fixed arity |
-| [[Hierarchical|Hierarchical-Family]]               | Recursive tree                        | Yes            | Consumer-defined    | Recursive homogeneous      |
-| [[Forwarding & Wrapper|Forwarding-Wrapper-Family]] | Instrumentation or selective override | Wraps inner VM | Inherited           | Same as wrapped VM         |
+| [Component](Component-Family)                     | Addressable leaf                      | No             | Through parent only | None                       |
+| [Composite](Composite-Family)                     | Ordered selectable collection         | Yes            | Yes (`Current`)     | Homogeneous                |
+| [Group](Group-Family)                             | Ordered peer collection               | Yes            | No                  | Homogeneous                |
+| [Aggregate](Aggregate-Family)                     | Fixed dashboard/workspace shell       | Yes            | No                  | Heterogeneous, fixed arity |
+| [Hierarchical](Hierarchical-Family)               | Recursive tree                        | Yes            | Consumer-defined    | Recursive homogeneous      |
+| [Forwarding & Wrapper](Forwarding-Wrapper-Family) | Instrumentation or selective override | Wraps inner VM | Inherited           | Same as wrapped VM         |
 
 ## 6.2.1.3. Lifecycle And Messaging
 

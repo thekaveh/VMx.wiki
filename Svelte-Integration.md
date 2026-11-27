@@ -29,7 +29,7 @@ disposes it; neither adapter changes the VM's lifecycle. Both adapters observe
 properties announced with `PropertyChangedMessage`. Lifecycle status arrives as
 `ConstructionStatusChangedMessage` and needs its own filter.
 
-A [[`republishModel()` announcement keeps the same reference|Integration-Recipes#914-republished-models-keep-their-reference]].
+A [`republishModel()` announcement keeps the same reference](Integration-Recipes#914-republished-models-keep-their-reference).
 A store's `set` always notifies for objects, and the runes component wraps
 each value in a new object, so both render the mutation.
 

@@ -20,7 +20,7 @@ message notifies watchers exactly once.
 | `onBeforeMount(start)`            | subscribe to the hub                 |
 | `onScopeDispose(() => cleanup)`   | dispose the subscription             |
 
-A [[`republishModel()` announcement keeps the same reference|Integration-Recipes#914-republished-models-keep-their-reference]].
+A [`republishModel()` announcement keeps the same reference](Integration-Recipes#914-republished-models-keep-their-reference).
 When a matching message leaves the reference unchanged, the composable calls
 `triggerRef`. Otherwise it assigns the new value. A message for another VM or
 another property is filtered out.

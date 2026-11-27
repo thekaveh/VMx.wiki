@@ -484,13 +484,13 @@ ______________________________________________________________________
 
 | Resource             | Documentation page                                                                             |
 | -------------------- | ---------------------------------------------------------------------------------------------- |
-| Specification status | [[Specification & Conformance|Specification-Conformance]]                                 |
-| Lifecycle contract   | [[Lifecycle & Messaging|Lifecycle-Messaging]]                                |
-| Messages & threading | [[Services, Messages & Dispatching|Services-Messages-Dispatching]]             |
-| Commands             | [[Command Families|Command-Families]]                                          |
-| Component contract   | [[Component Family|Component-Family]]                       |
-| Composite contract   | [[Composite Family|Composite-Family]]                       |
-| Builders & tree      | [[Builders, Collections & Tree Utilities|Builders-Collections-Tree-Utilities]] |
-| Architecture         | [[Architecture Map|Architecture-Map]]                                                   |
-| Python status        | [[Python Flavor|Python]]                                                          |
-| Examples             | [[Smaller Examples|Smaller-Examples]]                                            |
+| Specification status | [Specification & Conformance](Specification-Conformance)                                 |
+| Lifecycle contract   | [Lifecycle & Messaging](Lifecycle-Messaging)                                |
+| Messages & threading | [Services, Messages & Dispatching](Services-Messages-Dispatching)             |
+| Commands             | [Command Families](Command-Families)                                          |
+| Component contract   | [Component Family](Component-Family)                       |
+| Composite contract   | [Composite Family](Composite-Family)                       |
+| Builders & tree      | [Builders, Collections & Tree Utilities](Builders-Collections-Tree-Utilities) |
+| Architecture         | [Architecture Map](Architecture-Map)                                                   |
+| Python status        | [Python Flavor](Python)                                                          |
+| Examples             | [Smaller Examples](Smaller-Examples)                                            |

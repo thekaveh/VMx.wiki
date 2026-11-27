@@ -261,11 +261,11 @@ required field is missing.
 
 | Resource             | Documentation page                                                       |
 | -------------------- | ------------------------------------------------------------------------ |
-| Specification status | [[Specification & Conformance|Specification-Conformance]]           |
-| Lifecycle contract   | [[Lifecycle & Messaging|Lifecycle-Messaging]]          |
-| Commands             | [[Command Families|Command-Families]]                    |
-| Component contract   | [[Component Family|Component-Family]] |
-| Composite contract   | [[Composite Family|Composite-Family]] |
-| Architecture         | [[Architecture Map|Architecture-Map]]                             |
-| Rust status          | [[Rust Flavor|Rust]]                                        |
-| Rust examples        | [[Rust TUI Notes Showcase|Rust-TUI-Notes-Showcase]]        |
+| Specification status | [Specification & Conformance](Specification-Conformance)           |
+| Lifecycle contract   | [Lifecycle & Messaging](Lifecycle-Messaging)          |
+| Commands             | [Command Families](Command-Families)                    |
+| Component contract   | [Component Family](Component-Family) |
+| Composite contract   | [Composite Family](Composite-Family) |
+| Architecture         | [Architecture Map](Architecture-Map)                             |
+| Rust status          | [Rust Flavor](Rust)                                        |
+| Rust examples        | [Rust TUI Notes Showcase](Rust-TUI-Notes-Showcase)        |

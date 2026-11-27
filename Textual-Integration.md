@@ -271,7 +271,7 @@ the source list, the filter, the page, and the selection itself.
 
 The grid does not use the list's `"Count"` signal. The list sends `"Count"`
 only when the count changes, so a `replace` sends none. A same-length
-[[`replace_all`|Builders-Collections-Tree-Utilities#679-observablelist-whole-list-refresh]]
+[`replace_all`](Builders-Collections-Tree-Utilities#679-observablelist-whole-list-refresh)
 also sends none. The grid subscribes to `on_item_added`, `on_item_removed`,
 `on_item_replaced`, and `on_reset` instead. It also re-clamps the page on these
 four streams.
