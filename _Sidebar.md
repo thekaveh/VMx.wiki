@@ -1,13 +1,12 @@
 - [[1. VMx|Home]]
 - [[2. Installation|Installation]]
-- **3. Quickstart**
+- **3. Getting Started**
   - [[3.1. Quickstart|Quickstart]]
   - [[3.2. Getting Started with VMx — C#|Getting-Started-with-VMx-CSharp]]
   - [[3.3. Getting Started with VMx — Python|Getting-Started-with-VMx-Python]]
   - [[3.4. Getting Started with VMx — TypeScript|Getting-Started-with-VMx-TypeScript]]
   - [[3.5. Getting Started with VMx — Swift|Getting-Started-with-VMx-Swift]]
   - [[3.6. Getting Started with VMx — Rust|Getting-Started-with-VMx-Rust]]
-  - [[3.7. Upgrading TypeScript and React Consumers|Upgrading-TypeScript-and-React-Consumers]]
 - [[4. Core Concepts|Core-Concepts]]
 - **5. Architecture Map**
   - [[5.1. Architecture Map|Architecture-Map]]
@@ -70,6 +69,7 @@
   - [[9.10. Svelte Integration|Svelte-Integration]]
   - [[9.11. SolidJS Integration|SolidJS-Integration]]
   - [[9.12. SwiftUI Integration|SwiftUI-Integration]]
+  - [[9.13. Upgrading TypeScript and React Consumers|Upgrading-TypeScript-and-React-Consumers]]
 - [[10. Specification & Conformance|Specification-Conformance]]
 - [[11. Contributing & Releases|Contributing-Releases]]
 - [[12. Performance Methodology|Performance-Methodology]]

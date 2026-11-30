@@ -63,11 +63,27 @@ fn main() {
 }
 ```
 
-Enable the paired-channel lifecycle path with
+Enable background lifecycle work with
 `ComponentVm::builder().background(true)` (or the read-only component builder).
 Terminal state and publication are committed on foreground. Subscribe to the
 hot `background_errors()` stream for hook failures after the fire-and-forget
 call returns; the stream completes on disposal.
+
+Subscribe to the hub to observe its messages. The handler runs for every
+message, so match only the variants you need:
+
+```rust
+use vmx::{Message, MessageHub};
+
+fn main() {
+    let hub = MessageHub::new();
+    let _subscription = hub.subscribe(|message| {
+        if let Message::PropertyChanged(change) = message {
+            println!("property changed: {}", change.property_name);
+        }
+    });
+}
+```
 
 ## 3.6.3. Build A `ComponentVm<Model>`
 
@@ -171,6 +187,23 @@ fn main() {
 }
 ```
 
+Pass a trigger hub to the builder to re-evaluate `can_execute` when that hub
+announces a change:
+
+```rust
+use vmx::{Command, MessageHub, RelayCommand};
+
+fn main() {
+    let hub = MessageHub::new();
+    let save = RelayCommand::builder()
+        .action(|| println!("Saving..."))
+        .trigger(hub.clone())
+        .build();
+
+    assert!(save.can_execute());
+}
+```
+
 ## 3.6.5. Build A `CompositeVm<T>` With Selection
 
 `CompositeVm<T>` owns an ordered child collection and a `current` selection slot.
@@ -259,13 +292,15 @@ required field is missing.
 
 ## 3.6.7. Where To Go Next
 
-| Resource             | Documentation page                                                       |
-| -------------------- | ------------------------------------------------------------------------ |
-| Specification status | [Specification & Conformance](Specification-Conformance)           |
-| Lifecycle contract   | [Lifecycle & Messaging](Lifecycle-Messaging)          |
-| Commands             | [Command Families](Command-Families)                    |
-| Component contract   | [Component Family](Component-Family) |
-| Composite contract   | [Composite Family](Composite-Family) |
-| Architecture         | [Architecture Map](Architecture-Map)                             |
-| Rust status          | [Rust Flavor](Rust)                                        |
-| Rust examples        | [Rust TUI Notes Showcase](Rust-TUI-Notes-Showcase)        |
+| Resource             | Documentation page                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| Specification status | [Specification & Conformance](Specification-Conformance)                                 |
+| Lifecycle contract   | [Lifecycle & Messaging](Lifecycle-Messaging)                                |
+| Messages & threading | [Services, Messages & Dispatching](Services-Messages-Dispatching)             |
+| Commands             | [Command Families](Command-Families)                                          |
+| Component contract   | [Component Family](Component-Family)                       |
+| Composite contract   | [Composite Family](Composite-Family)                       |
+| Builders & tree      | [Builders, Collections & Tree Utilities](Builders-Collections-Tree-Utilities) |
+| Architecture         | [Architecture Map](Architecture-Map)                                                   |
+| Rust status          | [Rust Flavor](Rust)                                                              |
+| Rust examples        | [Rust TUI Notes Showcase](Rust-TUI-Notes-Showcase)                              |
