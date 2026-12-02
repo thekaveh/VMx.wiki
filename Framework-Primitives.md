@@ -29,6 +29,9 @@ and services:
   type, and the differences between flavors.
 - [[VM Collection Contract|VM-Collection-Contract]]: the ordered child
   collection that composites and groups share.
+- [[Patterns And Anti-Patterns|Patterns-And-Anti-Patterns]]: misuses with
+  their shipped replacements and checked snippets, and the patterns that the
+  primitives support.
 
 ## 6.1.2. Cross-Language Surface
 

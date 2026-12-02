@@ -38,6 +38,7 @@
   - [[6.7. Builders, Collections & Tree Utilities|Builders-Collections-Tree-Utilities]]
   - [[6.8. Disposal Contract|Disposal-Contract]]
   - [[6.9. VM Collection Contract|VM-Collection-Contract]]
+  - [[6.10. Patterns And Anti-Patterns|Patterns-And-Anti-Patterns]]
 - **7. Language Flavors**
   - [[7.1. Language Flavors|Language-Flavors]]
   - [[7.2. C#|CSharp]]
