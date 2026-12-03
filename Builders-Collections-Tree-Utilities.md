@@ -24,6 +24,22 @@ The core `CompositeVM` / `GroupVM` child surface is a different concern. Both
 implement the [[VM Collection Contract|VM-Collection-Contract]], including
 atomic identity-preserving move; selection is a composite-only extension.
 
+A built command or child view-model stays alive after the view-model that
+built it is disposed, unless something disposes it. A child that you add to a
+`CompositeVM` or `GroupVM` belongs to that container, which disposes it
+(`LIFE-013`).
+
+A view-model that keeps what it builds owns it: `this.own(builder.build())` in
+TypeScript, `Own(builder.Build())` in C#, and `self._own(builder.build())` in
+Python. In Swift and Rust, `own` takes a closure and returns no value:
+`own { command.dispose() }` in Swift, and
+`vm.own(move || command.dispose())` in Rust, with a clone of the command. To
+dispose a built child view-model before its owner, register it as a member
+instead. See
+[[Owning Long-Lived Resources|Component-Family#6226-owning-long-lived-resources]]
+and
+[[Children Of A Leaf View-Model|Component-Family#6227-children-of-a-leaf-view-model]].
+
 ## 6.7.3. Lifecycle And Messaging
 
 The main operational rules:
