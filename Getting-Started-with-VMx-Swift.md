@@ -322,6 +322,7 @@ ______________________________________________________________________
 | Commands             | [Command Families](Command-Families)                                          |
 | Component contract   | [Component Family](Component-Family)                       |
 | Composite contract   | [Composite Family](Composite-Family)                       |
+| Type choice          | [Choosing A Type](Choosing-A-Type)                         |
 | Builders & tree      | [Builders, Collections & Tree Utilities](Builders-Collections-Tree-Utilities) |
 | Architecture         | [Architecture Map](Architecture-Map)                                                   |
 | Swift status         | [Swift Flavor](Swift)                                                            |

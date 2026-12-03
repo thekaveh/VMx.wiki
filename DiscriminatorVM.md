@@ -1,13 +1,13 @@
-# 6.2.8.3. DiscriminatorVM
+# 6.2.9.3. DiscriminatorVM
 
-## 6.2.8.3.1. When To Use It
+## 6.2.9.3.1. When To Use It
 
 Use `DiscriminatorVM<TKey>` when one VM needs a single source of truth for an
 active pane, editor mode, route, focus target, or modal precedence stack.
 
 It is intentionally small: state coordination, not child ownership.
 
-## 6.2.8.3.2. Shape And Ownership
+## 6.2.9.3.2. Shape And Ownership
 
 `DiscriminatorVM` owns one `ActiveKey` plus an internal modal stack used by
 `ModalOpen(...)` and `ModalClose()`. It does not own the panes, routes, or
@@ -24,7 +24,7 @@ Core members:
 - `ModalClose()`
 - `ClearModals()`
 
-## 6.2.8.3.3. Lifecycle And Messaging
+## 6.2.9.3.3. Lifecycle And Messaging
 
 The behavior is straightforward and important:
 
@@ -37,7 +37,7 @@ The behavior is straightforward and important:
 - dispose releases history, completes the change stream, and makes later
   mutations inert
 
-## 6.2.8.3.4. Cross-Language Surface
+## 6.2.9.3.4. Cross-Language Surface
 
 | Concept       | C#               | Python            | TypeScript       | Swift            | Rust                   |
 | ------------- | ---------------- | ----------------- | ---------------- | ---------------- | ---------------------- |
@@ -51,7 +51,7 @@ Rust's `active_key_changes()` is a `ValueStream<K>` that carries each new key.
 Its `active_changed()` hub still signals each change, but its messages carry no
 key.
 
-## 6.2.8.3.5. Example
+## 6.2.9.3.5. Example
 
 The Notes Workspace editor mode is the concrete showcase feature:
 
@@ -127,7 +127,7 @@ pub fn mode(&self) -> String {
 
 </details>
 
-## 6.2.8.3.6. Common Pitfalls
+## 6.2.9.3.6. Common Pitfalls
 
 - Using a discriminator as a container. It coordinates keys; it does not own
   child VMs.
@@ -140,8 +140,11 @@ pub fn mode(&self) -> String {
 - Treating a non-modal set as a modal close. It deliberately abandons every
   saved frame; use `ModalClose()` when restoration is intended.
 
-## 6.2.8.3.7. Related Primitives
+## 6.2.9.3.7. Related Primitives
 
+- Alternatives: [`CompositeVM`](Composite-Family) when the panes are child
+  view-models with one current child; [`ModalVM`](ModalVM) for a modal with a
+  typed result.
 - [[FormVM|FormVM]]
 - [[ModalVM|ModalVM]]
 - [[Services, Messages & Dispatching|Services-Messages-Dispatching]]

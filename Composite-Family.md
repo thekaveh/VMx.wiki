@@ -1,6 +1,6 @@
-# 6.2.5. Composite Family
+# 6.2.6. Composite Family
 
-## 6.2.5.1. When To Use It
+## 6.2.6.1. When To Use It
 
 Use `CompositeVM<VM>` when the parent owns an ordered homogeneous child list and
 one child may be current. Tabs, note lists, result lists, and other "collection
@@ -17,7 +17,7 @@ construction instead of being provided directly.
   <a href="/thekaveh/VMx/wiki/assets/diagrams/composite-family.png">PNG</a>
 </p>
 
-## 6.2.5.2. Shape And Ownership
+## 6.2.6.2. Shape And Ownership
 
 `CompositeVM` adds one core concept on top of a collection container:
 
@@ -71,7 +71,7 @@ attachment already failed, that earlier error remains primary after rollback
 and disposal complete. A lazy population that already committed stays
 materialized rather than evaluating its factory again (ADR-0122).
 
-## 6.2.5.3. Lifecycle And Messaging
+## 6.2.6.3. Lifecycle And Messaging
 
 The composite owns both child lifecycle and selection messaging:
 
@@ -103,7 +103,7 @@ The composite owns both child lifecycle and selection messaging:
 Rust background-child settling follows the shared container rule in
 [[ViewModel Families|ViewModel-Families#6213-lifecycle-and-messaging]].
 
-### 6.2.5.3.1. Selection And Membership Transactions
+### 6.2.6.3.1. Selection And Membership Transactions
 
 Selection never opens, joins or waits for a membership transaction, in any
 flavor (spec/06 §4.3, ADR-0173). Each selection validates and commits under
@@ -127,7 +127,7 @@ the composite's own locks and then publishes:
 - **Publications can interleave.** Two threads that select at the same time
   can publish their changes in either order.
 
-### 6.2.5.3.2. Restoring The Current Child
+### 6.2.6.3.2. Restoring The Current Child
 
 The `Current(selector)` hook runs during every construct phase, including the
 construct phase of `reconstruct()` (spec/06 §3.2, ADR-0158). Destruct first sets `Current` to
@@ -164,7 +164,7 @@ const tabs = CompositeVM.builder<ComponentVM>()
   ADR-0173). Every flavor follows these rules, and the assignment is
   synchronous also with `AsyncSelection(true)`.
 
-## 6.2.5.4. Cross-Language Surface
+## 6.2.6.4. Cross-Language Surface
 
 | Concept               | C#                                  | Python                               | TypeScript                 | Swift                     | Rust                                  |
 | --------------------- | ----------------------------------- | ------------------------------------ | -------------------------- | ------------------------- | ------------------------------------- |
@@ -174,7 +174,7 @@ const tabs = CompositeVM.builder<ComponentVM>()
 | Initial selector hook | `Current(selector)`                 | `current(selector)`                  | `current(selector)`        | `current(selector)`       | `current(selector)`                   |
 | Reverse teardown      | `DestructOrder(ChildOrder.Reverse)` | `destruct_order(ChildOrder.REVERSE)` | `destructOrder("reverse")` | `destructOrder(.reverse)` | `destruct_order(ChildOrder::Reverse)` |
 
-## 6.2.5.5. Example
+## 6.2.6.5. Example
 
 <details open>
 <summary>C#</summary>
@@ -249,7 +249,7 @@ Rust ships both `CompositeVm` and `ModeledCompositeVm`. A Rust
 policy at construction (`with_cursor_policy`, `scored_with_cursor_policy`) and
 publishes `changed()` (ADR-0207).
 
-## 6.2.5.6. Common Pitfalls
+## 6.2.6.6. Common Pitfalls
 
 - Using a composite for recursive trees. `HierarchicalVM` carries the tree
   semantics directly.
@@ -262,8 +262,10 @@ publishes `changed()` (ADR-0207).
 - Updating selection predicates without wiring current-changed triggers into
   commands that depend on selection.
 
-## 6.2.5.7. Related Primitives
+## 6.2.6.7. Related Primitives
 
+- Alternatives: [[Group Family|Group-Family]] when no child is current;
+  [[Hierarchical Family|Hierarchical-Family]] when children nest to any depth.
 - [[Group Family|Group-Family]]
 - [[Hierarchical Family|Hierarchical-Family]]
 - [[Command Families|Command-Families]]

@@ -212,3 +212,6 @@ fn main() -> VmxResult<()> {
 
 Continue with the tutorial for your language: [[C#|Getting-Started-with-VMx-CSharp]], [[Python|Getting-Started-with-VMx-Python]],
 [[TypeScript|Getting-Started-with-VMx-TypeScript]], [[Swift|Getting-Started-with-VMx-Swift]], or [[Rust|Getting-Started-with-VMx-Rust]].
+
+To choose the shipped view-model, helper or collection for a screen or workflow,
+read [[Choosing A Type|Choosing-A-Type]].
