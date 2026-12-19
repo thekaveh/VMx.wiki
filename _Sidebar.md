@@ -72,6 +72,8 @@
   - [[9.11. SolidJS Integration|SolidJS-Integration]]
   - [[9.12. SwiftUI Integration|SwiftUI-Integration]]
   - [[9.13. Upgrading TypeScript and React Consumers|Upgrading-TypeScript-and-React-Consumers]]
+  - [[9.14. A Game View Layer On VMx|A-Game-View-Layer-On-VMx]]
+  - [[9.15. XState Workflows|XState-Workflows]]
 - [[10. Specification & Conformance|Specification-Conformance]]
 - [[11. Contributing & Releases|Contributing-Releases]]
 - [[12. Performance Methodology|Performance-Methodology]]

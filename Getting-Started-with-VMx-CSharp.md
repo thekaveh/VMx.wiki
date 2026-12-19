@@ -291,6 +291,17 @@ The C#-specific `ConstructAsync()`, `DestructAsync()`, and
 Their failure and disposal-race rules are in
 [[Lifecycle & Messaging|Lifecycle-Messaging#543-c-async-lifecycle-methods]].
 
+Register each long-lived command or subscription with `Own` where the view-model
+creates it. `Dispose()` then releases each one once, after `OnDispose`, in reverse
+registration order:
+
+```csharp
+var close = Own(RelayCommand.Builder()/* ... */.Build());
+CloseCommand = close;
+```
+
+The helper is described in [[Owning Long-Lived Resources|Component-Family#6236-owning-long-lived-resources]].
+
 > See [[Lifecycle & Messaging|Lifecycle-Messaging]] for the
 > transition table, the error of a refused operation, and the callback
 > ordering.
